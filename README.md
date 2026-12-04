@@ -104,7 +104,49 @@ cd PDSD_final_-
 > Repo 名稱是 `PDSD_final_-`（結尾是底線加減號），不是 `PDSD_final-`。
 > 如果 clone 出現 `Repository not found`，先確認名稱與 SSH key 權限。
 
-## 2. Branch 策略
+## 2. 給組員 push 權限（Owner 操作）
+
+Repo 是 public，任何人可以讀取與 fork，但**要 push 就必須有 Write 權限**。
+由 owner 把組員加進 collaborator：
+
+1. 開 `https://github.com/MegaChenTW/PDSD_final_-/settings/access`
+2. 點 **Add people**，輸入組員的 GitHub 帳號或 Email
+3. 權限選 **Write**（可 push branch、開 PR，不能改 repo 設定）
+4. 送出邀請後，組員到 GitHub 通知或 Email 按 **Accept invitation**
+
+| Role | 能做什麼 | 建議 |
+|---|---|---|
+| Read | 看 code、開 issue | 不用給 |
+| **Write** | push branch、開 PR | **組員給這個** |
+| Maintain / Admin | 改 repo 設定、管理權限 | 只給 owner |
+
+接受邀請後，組員就能 `git push -u origin feat/xxx`，第一次 push 新 branch
+會自動在 GitHub 上建立，**不需要 owner 再額外開 branch 或給權限**。
+
+### 建議同時保護 main
+
+到 **Settings → Branches → Add branch protection rule**（新版是 Rulesets）：
+
+- Branch name pattern：`main`
+- 勾 **Require a pull request before merging**（至少 1 個 approval）
+- 勾 **Block force pushes**
+- 不要開放 bypass
+
+保護只作用在 `main`，組員推自己的 feature branch 完全不受影響。
+
+### 替代方案：Fork（不想給 Write 時）
+
+如果對方只是外部協助，或不想讓對方直接寫 repo：
+
+1. 對方按 **Fork**，得到自己的 `https://github.com/<對方>/PDSD_final_-`
+2. clone 自己的 fork，push 到自己的 fork
+3. 開 PR：`<對方>:branch` → `MegaChenTW:main`
+4. owner 在 GitHub 按 Merge 即可
+
+## 3. Branch 策略
+
+> **組員要自己開新 branch 嗎？要。** 除了 owner 建立初始骨架，所有人都不要
+> 直接在 `main` 上開發。Write 權限已包含「建立並 push 新 branch」，不用再申請。
 
 - `main` 是整合分支，**永遠保持可編譯**，只接受 PR 合併。
 - 每個人每個模組開一條 branch，不要多人共用同一條 branch。
@@ -121,7 +163,14 @@ cd PDSD_final_-
 | `feat/c-top` | C：Top 整合 / Control |
 | `feat/c-syn` | C：Synthesis / GLS |
 
-## 3. 每天開工前：先同步
+如果不小心在 `main` 上 commit 了，先搬到新 branch 再復原：
+
+```bash
+git switch -c feat/my-work      # 目前 commit 一起帶到新 branch
+git branch -f main origin/main  # 本機 main 回到遠端狀態
+```
+
+## 4. 每天開工前：先同步
 
 ```bash
 git switch main
@@ -143,7 +192,7 @@ git switch -c feat/a-rgb2gray
 git push -u origin feat/a-rgb2gray
 ```
 
-## 4. 開發、commit、push
+## 5. 開發、commit、push
 
 ```bash
 git status                 # 確認改了什麼
@@ -163,17 +212,17 @@ test(sobel): add +/-128 threshold corner cases
 docs(readme): update branch naming
 ```
 
-## 5. 開 PR 合併回 main
+## 6. 開 PR 合併回 main
 
 1. push 後到 GitHub 開 **Pull Request：`你的 branch` → `main`**。
 2. 標題寫清楚改了哪個模組，描述寫「測過什麼、結果如何、latency 多少」。
 3. 至少請一位組員 review；有衝突先在自己的 branch 解掉。
-4. 合併後刪掉 remote branch，回到步驟 3 重新同步。
+4. 合併後刪掉 remote branch，回到步驟 4 重新同步。
 
 如果 main 有開 branch protection，直接 push main 會被拒絕；
 就算沒開，也請一律走 PR，避免互相蓋掉進度。
 
-## 6. 遇到衝突
+## 7. 遇到衝突
 
 ```bash
 git fetch origin
@@ -189,7 +238,7 @@ git push --force-with-lease
 - 不要對別人正在用的 branch 做 rebase / force push。
 - 卡住時先 `git rebase --abort` 回到安全狀態，再找組員一起看。
 
-## 7. 檔案歸屬與同步禮儀
+## 8. 檔案歸屬與同步禮儀
 
 - 動別人的模組前先在群組說，理想上由 owner 自己改。
 - 修改共用介面（port、位寬、valid 協定）要同步更新
@@ -197,7 +246,7 @@ git push --force-with-lease
 - 每人把自己模組的實際 latency、valid 波形、驗證結果補到 `Documentation/`。
 - AI 協作紀錄放 `AI_Log/`，建議命名 `AI_Log/<member>_<topic>.md`。
 
-## 8. 不要 commit 的東西
+## 9. 不要 commit 的東西
 
 `.gitignore` 已排除模擬與合成產物，請不要強制加入：
 
@@ -207,7 +256,7 @@ git push --force-with-lease
 - 大檔案（單檔接近 100 MB 會被 GitHub 拒絕）。`pattern/` 的官方圖檔若太大，
   先確認課程方式，必要時改用 Git LFS 或放雲端並在 README 記連結。
 
-## 9. 常用指令速查
+## 10. 常用指令速查
 
 ```bash
 git status                     # 現在改了什麼
