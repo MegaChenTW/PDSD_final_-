@@ -1,0 +1,32 @@
+# ---- Simulation artifacts ----
+*.vcd
+*.fsdb
+*.wlf
+*.shm
+simv
+simv.daidir/
+csrc/
+*.out
+*.log
+
+# ---- Synthesis artifacts ----
+SYN/report/*
+SYN/output/*
+!SYN/report/.gitkeep
+!SYN/output/.gitkeep
+*.ddc
+*.svf
+*.sdf
+*.vpd
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- Editor / OS ----
+.DS_Store
+.vscode/
+.idea/
+*.swp
