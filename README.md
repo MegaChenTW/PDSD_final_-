@@ -120,7 +120,7 @@ Repo 是 public，任何人可以讀取與 fork，但**要 push 就必須有 Wri
 | **Write** | push branch、開 PR | **組員給這個** |
 | Maintain / Admin | 改 repo 設定、管理權限 | 只給 owner |
 
-接受邀請後，組員就能 `git push -u origin feat/xxx`，第一次 push 新 branch
+接受邀請後，組員就能 `git push -u origin feat/a`，第一次 push 新 branch
 會自動在 GitHub 上建立，**不需要 owner 再額外開 branch 或給權限**。
 
 ### 建議同時保護 main
@@ -143,32 +143,46 @@ Repo 是 public，任何人可以讀取與 fork，但**要 push 就必須有 Wri
 3. 開 PR：`<對方>:branch` → `MegaChenTW:main`
 4. owner 在 GitHub 按 Merge 即可
 
-## 3. Branch 策略
+## 3. Branch 策略（每人一條）
 
-> **組員要自己開新 branch 嗎？要。** 除了 owner 建立初始骨架，所有人都不要
-> 直接在 `main` 上開發。Write 權限已包含「建立並 push 新 branch」，不用再申請。
+> **建議只開三條 branch：`feat/a`、`feat/b`、`feat/c`。** 每人所有模組都在
+> 自己那條 branch 上完成，不要一個人開一堆 branch，也不要直接在 `main` 開發。
+> Write 權限已包含「建立並 push 新 branch」，不用再申請。
+
+| Branch | 負責人 | 涵蓋範圍 |
+|---|---|---|
+| `feat/a` | A | RGB to Gray、Sobel + Threshold |
+| `feat/b` | B | Mean Filter、Median Filter、Golden Model、系統驗證 |
+| `feat/c` | C | Window Generator、Control、Top、Synthesis、GLS |
 
 - `main` 是整合分支，**永遠保持可編譯**，只接受 PR 合併。
-- 每個人每個模組開一條 branch，不要多人共用同一條 branch。
-- 建議命名：
+- 三條 branch 可長期存在、重複開 PR；每次合併後把 `main` 拉回自己的 branch：
+  `git switch feat/a && git rebase main`。
+- 只推自己的 branch，不要推到 `feat/b`、`feat/c`。
+- 同一位組員的修改都放在自己那條 branch，commit 可以拆細，不需要為每個檔案開 branch。
 
-| Branch | 用途 |
-|---|---|
-| `feat/a-rgb2gray` | A：RGB to Gray |
-| `feat/a-sobel` | A：Sobel + Threshold |
-| `feat/b-mean` | B：Mean Filter |
-| `feat/b-median` | B：Median Filter |
-| `feat/b-golden` | B：Golden Model / 系統驗證 |
-| `feat/c-window` | C：Window Generator |
-| `feat/c-top` | C：Top 整合 / Control |
-| `feat/c-syn` | C：Synthesis / GLS |
+### 可以改名或改權限嗎？
 
-如果不小心在 `main` 上 commit 了，先搬到新 branch 再復原：
+- **Repo 權限 / collaborator 角色**：只有 owner（Admin）能改。Write 組員不能
+  自行提升權限，也不能改別人的角色；需要調整就請 owner 處理。
+- **Branch 名稱**：有 Write 就能改自己的 branch，例如
+  `git branch -m feat/a-new`，再 push 新名稱並刪舊的。但已開的 PR 會指向舊
+  branch，改名後要重開 PR；`main` 改名則需要 Admin。
+- **Repo 名稱**：只有 owner 能在 Settings → General 改。改名後 remote URL 會變，
+  大家要 `git remote set-url origin <新網址>`。
+- **README 分工表的名字**：直接開 PR 改文件即可，不用特殊權限。
+
+如果不小心在 `main` 上 commit 了，先搬到自己的 branch 再復原：
 
 ```bash
-git switch -c feat/my-work      # 目前 commit 一起帶到新 branch
-git branch -f main origin/main  # 本機 main 回到遠端狀態
+git switch -c rescue/my-work      # 先把誤 commit 的內容存到暫存 branch
+git switch feat/a
+git cherry-pick rescue/my-work    # 把剛剛的 commit 揀回 feat/a
+git switch main
+git branch -f main origin/main    # 本機 main 復原
 ```
+
+`feat/a` 還沒建立時，直接 `git switch -c feat/a` 就好。
 
 ## 4. 每天開工前：先同步
 
@@ -176,20 +190,20 @@ git branch -f main origin/main  # 本機 main 回到遠端狀態
 git switch main
 git pull --rebase origin main
 
-# 切到自己的 branch
-git switch feat/a-rgb2gray
+# 切到自己的 branch（A 用 feat/a、B 用 feat/b、C 用 feat/c）
+git switch feat/a
 
 # 把 main 的最新內容疊上來
 git rebase main
 ```
 
-第一次開 branch：
+第一次建立 branch（只有第一次要做）：
 
 ```bash
 git switch main
 git pull --rebase origin main
-git switch -c feat/a-rgb2gray
-git push -u origin feat/a-rgb2gray
+git switch -c feat/a
+git push -u origin feat/a
 ```
 
 ## 5. 開發、commit、push
@@ -214,10 +228,10 @@ docs(readme): update branch naming
 
 ## 6. 開 PR 合併回 main
 
-1. push 後到 GitHub 開 **Pull Request：`你的 branch` → `main`**。
+1. push 後到 GitHub 開 **Pull Request：`feat/a` → `main`**。
 2. 標題寫清楚改了哪個模組，描述寫「測過什麼、結果如何、latency 多少」。
 3. 至少請一位組員 review；有衝突先在自己的 branch 解掉。
-4. 合併後刪掉 remote branch，回到步驟 4 重新同步。
+4. 合併後**不用刪 branch**，回到步驟 4 把 `main` 拉回來，下一批修改再開新 PR。
 
 如果 main 有開 branch protection，直接 push main 會被拒絕；
 就算沒開，也請一律走 PR，避免互相蓋掉進度。
@@ -233,7 +247,8 @@ git rebase --continue
 git push --force-with-lease
 ```
 
-- `--force-with-lease` **只能用在自已的 feature branch**。
+- `--force-with-lease` **只能用在自己的 feature branch**；每條 branch 只有一個人用，
+  rebase 後 force push 不會影響別人。改名前先確認 branch 沒有其他人的 commit。
 - 絕對不要 `git push --force` 到 `main`。
 - 不要對別人正在用的 branch 做 rebase / force push。
 - 卡住時先 `git rebase --abort` 回到安全狀態，再找組員一起看。
