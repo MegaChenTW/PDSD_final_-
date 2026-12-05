@@ -18,8 +18,8 @@ flowchart LR
 完整介面、位寬、時序協定與分工請看
 **[docs/Edge_Detection_Design_Spec.md](docs/Edge_Detection_Design_Spec.md)**。
 
-> 目前進度：A 的 `rgb_to_gray` / `sobel` 已完成 combinational 實作與 unit TB；
-> B/C 仍為骨架。請在自己的 branch 上補完，不要直接改 `main`。
+> 目前進度：A 的 `rgb_to_gray` / `sobel` 已完成 RTL、unit TB、server 合成與
+> SDF GLS；B/C 仍為骨架。請在自己的 branch 上補完，不要直接改 `main`。
 > 文件規則：`Documentation/` 只放課堂講義與助教原始文件，團隊設計討論放 `docs/`。
 
 ---

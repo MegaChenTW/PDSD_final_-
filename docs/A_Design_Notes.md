@@ -37,15 +37,30 @@ assign o_valid = i_valid;
 
 ### 2.2 RGB→Gray
 
+直接寫 `77R + 150G + 29B` 時，DC 會為 77 和 150 各建一個常數乘法器。利用
+
+```text
+77R + 150G = 77(R + 2G) - 4G
+```
+
+可以只留 77 和 29 兩個常數乘法器：
+
 ```verilog
-wire [15:0] sum = (16'd77 * r) + (16'd150 * g) + (16'd29 * b);
+wire [9:0]  rg  = {2'b00, r} + {1'b0, g, 1'b0};  // R + 2G <= 765
+wire [15:0] p77 = 16'd77 * rg;
+wire [15:0] p29 = 16'd29 * b;
+wire [15:0] g4  = {4'd0, g, 2'b00};              // 4G <= 1020
+wire [16:0] sum = {1'b0,p77} + {1'b0,p29} - {1'b0,g4};
 assign gray_out = sum[15:8];
 ```
 
-- 最大和 `255 × (77+150+29) = 65280`，16-bit 足夠。
+- 最大結果 `255 × (77+150+29) = 65280`，16-bit 足夠；中間 `p77+p29` 最大
+  66300，所以用 17-bit 避免提前溢位。
 - `sum[15:8]` 就是 `>> 8`，直接截位、不四捨五入。
 - 常數都指定 16-bit，避免 Verilog unsized constant 變成 32-bit 算術。
-- 常數乘法由合成工具做 shift-add；沒有一般乘法器。
+- 這個版本在 20 ns 合成下是 2415 area / 8.37 ns；原本的 77/150 版本是
+  2807 area / 7.33 ns。用約 1 ns 換 14% 面積，若整合後 A 變成 critical
+  path，再退回原本的 77/150 版本。
 
 ### 2.3 Sobel
 
@@ -62,10 +77,12 @@ Gy = S - D + 2B
 ```
 
 - 4 個 subtractor + 4 個 adder，比獨立算 Gx/Gy 的 10 個 adder 少。
+- 四個差值只需要 9-bit signed（−255…255）；先 sign-extend 到 10-bit 做
+  `S±D` 與 `2A/2B`，最後再 extend 到 11-bit 加總。
 - Gx/Gy 範圍 −1020…1020，用 11-bit signed。
-- `$signed({3'b000, w0})` 明確做 zero-extension 後再減，避免 8-bit unsigned
+- `$signed({1'b0, w0})` 明確做 zero-extension 後再減，避免 8-bit unsigned
   的 `-w0` 補數問題。
-- `2A` 用 `{a[9:0], 1'b0}`，不用 unsized 的 `2*a`。
+- `2A` 用 10-bit signed 的 `a10 <<< 1`，不用 unsized 的 `2*a`。
 - Threshold 用兩個嚴格比較，不另做 absolute-value adder：
 
 ```verilog
@@ -91,29 +108,75 @@ vvp /tmp/tb_sobel.vvp
 
 目前結果：
 
-| Testbench | 結果 | Checks |
+| Testbench | 預設檢查數 | Stress / 額外驗證 |
 |---|---|---|
-| `tb_rgb_to_gray` | PASS，0 errors | 20,010 |
-| `tb_sobel` | PASS，0 errors | 50,017 |
+| `tb_rgb_to_gray` | 20,010 PASS | 1,000,000 random PASS；16,777,216 exhaustive PASS |
+| `tb_sobel` | 50,017 PASS | 1,000,000 random PASS |
 
 覆蓋的 directed cases：
 
-- RGB：黑、白、純 R/G/B、`(1,1,1)` 截斷邊界、附錄範例、隨機 20,000 筆。
+- RGB：黑、白、純 R/G/B、`(1,1,1)` 截斷邊界、附錄範例、隨機 20,000 筆；
+  另外用 24-bit 全範圍 exhaustive 比對。
 - Sobel：全零、全 255、垂直邊、水平邊、`Gx/Gy = ±128` 與 `±129`、
-  最大 `±1020`、中心 pixel 不影響、隨機 50,000 筆。
+  最大 `±1020`、中心 pixel 不影響、隨機 50,000 筆；另外 1,000,000 筆 random。
 - `i_valid = 0` 時 `o_valid` 必須為 0。
 
 TB 的參考值是直接照數學式算，不和 DUT 共用同一段 RTL；B 的
 `Reference_Model/golden_model.py` 完成後，整合階段再交叉比對。
 
-## 4. 合成待辦（server）
+### 3.1 Gate-level / SDF 驗證（server）
+
+最終 RTL 在 server 用 `dc_shell` 合成出 `*_syn.v` + `*.sdf`，再用
+`ncverilog` + `tsmc13.v` 跑 SDF-annotated GLS：
+
+| Module | GLS 結果 | SDF annotation |
+|---|---|---|
+| `rgb_to_gray` | PASS，20,010 checks | 0 Errors |
+| `sobel` | PASS，50,017 checks | 0 Errors |
+
+GLS testbench 是把 unit TB 的取樣時間拉長到 20 ns（SDF 最大路徑 8.37 ns），
+並用 `$sdf_annotate` 標註。SDF 的 warnings 是未標註的 path / timing check，
+不是功能錯誤。
+
+## 4. 合成結果（server）
 
 本機沒有 `dc_shell`，合成以 `PDSD_server` 為準：
 
 - server 是 CentOS + tcsh，需先 `source /usr/cad/lib/.tcshrc`。
-- 使用官方 `.synopsys_dc.setup`、`tsmc13` library 與 SDC。
-- 先單獨合成 A 的兩個模組，記錄 `area.log`、`timing.log`、slack。
-- 再等 C 的 top 整合完成，做整體 synthesis 與 GLS。
+- 使用官方 `.synopsys_dc.setup`、`tsmc13` slow library 與 SDC。
+- 環境：Design Compiler S-2021.06-SP2，`compile -map_effort high -area_effort high`。
+- 20 ns clock、slow corner、total cell area（不含 interconnect）。
+
+### 4.1 變體比較
+
+| Variant | Area | Arrival | 備註 |
+|---|---:|---:|---|
+| RGB direct `77R+150G+29B` | 2807.50 | 7.33 ns | 基準，兩個常數乘法器 |
+| RGB explicit shift-add | 3152.07 | 7.87 ns | 比 DC 的常數乘法差 |
+| RGB signed `r + (150ΔG+29ΔB)>>8` | 2636.06 | 9.01 ns | 面積較小但更慢 |
+| **RGB reduced `77(R+2G)-4G+29B`** | **2415.40** | **8.37 ns** | **採用** |
+| Sobel shared 11-bit | 2807.50 | 7.61 ns | 原始共享版 |
+| **Sobel 9-bit diff / 10-bit stage** | **2746.39** | **7.63 ns** | **採用** |
+| Sobel naive (independent Gx/Gy) | 3493.25 | 7.58 ns | 證明共享有效 |
+| Sobel abs-threshold | 3350.67 | 8.30 ns | 比兩個 comparator 大 |
+
+A 兩個模組合計：
+
+```text
+baseline: 2807.50 + 2807.50 = 5615.00
+final:    2415.40 + 2746.39 = 5161.79   (-8.07%)
+```
+
+在 10 ns clock 下重跑最終版本：RGB slack +1.53 ns、Sobel slack +2.27 ns，
+兩者都還能 meet。A 的 worst path 是 RGB 的 8.37 ns。
+
+### 4.2 決策
+
+- 採用 RGB reduced + Sobel 9-bit difference，兩者都維持 0-cycle latency，
+  沒有加 pipeline。
+- 若 C 的 top 整合後發現 A 真的變成 system critical path，RGB 可以退回
+  direct 77/150 版本（area +392，arrival −1.04 ns）；Sobel 可退回 11-bit
+  差值版本（area +61，arrival −0.02 ns）。
 - 詳細 server 流程見 `~/PDSD_server/README.md` 與
   `~/PDSD_server/HW3_root/AGENTS.md`（本機檔案，不進 repo）。
 
@@ -133,10 +196,12 @@ A 僅提供合成建議，實際修改由 B 決定。
 
 ## 6. 待辦
 
-- [x] RGB→Gray RTL（combinational）
-- [x] Sobel + threshold RTL（combinational）
+- [x] RGB→Gray RTL（combinational，reduced 版本）
+- [x] Sobel + threshold RTL（combinational，9-bit difference）
 - [x] 兩個 self-checking unit TB，本機 PASS
-- [ ] server 單獨合成，記錄 area/slack
+- [x] 本機 1M random + RGB 16.7M exhaustive
+- [x] server 單獨合成，記錄 area/slack
+- [x] server SDF-annotated GLS，兩個模組 PASS
 - [ ] 與 C 的 top 整合，確認 latency/valid 對齊
-- [ ] pat1–pat4 + hidden patterns + GLS
+- [ ] pat1–pat4 + hidden patterns + 全系統 GLS
 - [ ] proposal / report 的 A 章節與 AI log
