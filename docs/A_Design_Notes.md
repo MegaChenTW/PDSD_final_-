@@ -190,10 +190,16 @@ C 的 window generator 可以做到 3 ns 等級，因此 A 另外準備了 pipel
 檔名用 `_{approach}` 區分，module 名稱仍是 `rgb_to_gray` / `sobel`，
 可直接替換。所有版本都沒有用 direct RGB；RGB 仍是 reduced 形式。
 
-本機 latency-aware TB 已 PASS，且 1M random back-to-back 也 PASS。
-**server 5 ns 合成與 GLS 尚未完成**（SSH 目前不通）；恢復後要補
-area/arrival/slack，並確認 `_pipe4` 兩個模組都能 meet 5 ns。
-詳細設計與 latency 見 [`A_Timing_Variants.md`](A_Timing_Variants.md)。
+server 5 ns / 3 ns 重合成結果：
+
+- **5 ns**：base combinational 就能 meet（RGB 4.86 ns / 3065 area，
+  Sobel 4.90 ns / 3894 area），而且比 pipeline 小。pipeline 版本也都 MET。
+- **3 ns**：RGB base fail（−0.07 ns）；`_pipe3` 與 `_pipe4` 都約 0 slack，
+  `_pipe3` 面積較小。Sobel `_pipe4` slack 最大（+0.01），`_pipe3` 也可以。
+- `_pipe4` 的 5 ns netlist + SDF 已經用 `ncverilog` + `tsmc13.v` GLS PASS，
+  annotation 0 Errors。
+
+完整 table、latency 與 GLS 見 [`A_Timing_Variants.md`](A_Timing_Variants.md)。
 
 ## 5. 給 B 的合成備註（mean filter）
 
@@ -218,7 +224,7 @@ A 僅提供合成建議，實際修改由 B 決定。
 - [x] server 單獨合成，記錄 area/slack
 - [x] server SDF-annotated GLS，兩個模組 PASS
 - [x] 5 ns pipeline variants（pipe3/pipe4）RTL + TB，本機 PASS
-- [ ] 5 ns variants 的 server 合成與 GLS（SSH 恢復後補）
+- [x] 5 ns / 3 ns re-synthesis，`_pipe4` SDF GLS PASS
 - [ ] 與 C 的 top 整合，確認 latency/valid 對齊
 - [ ] pat1–pat4 + hidden patterns + 全系統 GLS
 - [ ] proposal / report 的 A 章節與 AI log

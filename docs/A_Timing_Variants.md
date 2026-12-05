@@ -24,8 +24,9 @@ Last update: 2026-12-05
 | `RTL/sobel_pipe3.v` | `_pipe3` | 3 | 2 | S1 差值、S2 第一階加總、S3 最終加總與 threshold |
 | `RTL/sobel_pipe4.v` | `_pipe4` | 4 | 3 | 再把 final Gx/Gy 與 threshold 切開，每級最短 |
 
-若要**確保 < 5 ns**，建議先用 `rgb_to_gray_pipe4` + `sobel_pipe4`；
-`_pipe3` / `_pipe2` 是面積較小、但某幾級較長的折衷版本。
+若要 **5 ns**，base combinational 版本重新合成後已經可以 meet，而且面積
+比 pipeline 小；pipeline 版本主要是給 **3 ns** 或更 aggressive 的 clock，
+讓 C 在 top 整合時有選項。
 
 Latency 是用 unit TB 實際量到的「input 被取樣後，`o_valid` 在第幾個
 rising edge 變高」；不是隨便估算。若 top 需要不同 latency，C 可以再
@@ -83,47 +84,81 @@ iverilog -g2012 -Wall -o /tmp/tb_sobel_pipe.vvp \
 vvp /tmp/tb_sobel_pipe.vvp
 ```
 
-目前本機結果：
-
-| Variant | Result | Checks |
-|---|---|---:|
-| `rgb_to_gray_pipe3` | PASS | 20,008 |
-| `rgb_to_gray_pipe4` | PASS | 20,008 |
-| `sobel_pipe2` | PASS | 50,009 |
-| `sobel_pipe3` | PASS | 50,009 |
-| `sobel_pipe4` | PASS | 50,009 |
-
 TB 是一拍送一筆、back-to-back，因此也驗證了 throughput = 1 pixel/cycle。
 另外五個新版本都跑過 1,000,000 筆 random，全部 PASS。
-因為 server SSH 目前不通，這些新版本尚未做 5 ns 合成與 SDF GLS；
-server 恢復後要補 area/arrival/slack 與 GLS 結果。
 
-### 由既有 20 ns 合成路徑推算
+## Server 合成結果
 
-20 ns 合成時量到的 combinational 路徑大約是：
+環境：PDSD_server、DC `S-2021.06-SP2`、tsmc13 `slow.db`。同一份 RTL 分別用
+5 ns 與 3 ns constraint 重新合成；DC 會依 constraint 選不同速度的 cell，
+所以 area 不能直接跟 20 ns 的數字比。
 
-```text
-RGB : R+2G 1.97 ns -> 77 multiplier 4.40 ns -> final add 1.50 ns
-Sobel: 差值 1.08 ns -> 第一階加總 1.31 ns -> 最終加總 2.91 ns -> threshold 1.83 ns
-```
+### 5 ns constraint
 
-因此：
+**RGB**
 
-- RGB `_pipe3` 的單一 stage 最長是 77 multiplier（約 4.4 ns），5 ns 應該
-  勉強可以；`_pipe4` 把 77 拆開後每級更短，安全邊界較大。
-- Sobel `_pipe2` 的 S2 仍包含「第一階＋最終＋threshold」，約 6 ns，**不建議**
-  用來追 5 ns。
-- Sobel `_pipe3` 的 S3 約 4.7 ns，5 ns 很緊；`_pipe4` 把 final adder 和
-  threshold 切開，每級約 2–3 ns，是比較安全的選擇。
+| Variant | Area | Arrival | Slack | Result |
+|---|---:|---:|---:|---|
+| base reduced (combinational) | 3065.50 | 4.86 | +0.04 | MET |
+| `_pipe3` | 5243.27 | 5.17 | +0.04 | MET |
+| `_pipe4` | 5976.55 | 5.16 | +0.01 | MET |
 
-以上是從既有合成路徑拆解的估算，實際 PPA 仍以 server 5 ns 合成為準。
+**Sobel**
+
+| Variant | Area | Arrival | Slack | Result |
+|---|---:|---:|---:|---|
+| base (combinational) | 3893.84 | 4.90 | +0.00 | MET |
+| `_pipe2` | 4818.92 | 5.20 | +0.02 | MET |
+| `_pipe3` | 5825.48 | 4.88 | +0.24 | MET |
+| `_pipe4` | 6574.03 | 4.52 | +0.65 | MET |
+
+5 ns 下 **base combinational 最省面積**（RGB 3065 + Sobel 3894 = 6959），
+pipeline 反而更大。20 ns 合成時 DC 以面積優先，所以看到 8.37 / 7.63 ns；
+把 constraint 改成 5 ns 後，DC 會換成更快的 cell。
+
+### 3 ns constraint
+
+**RGB**
+
+| Variant | Area | Arrival | Slack | Result |
+|---|---:|---:|---:|---|
+| base reduced (combinational) | 6436.54 | 2.97 | −0.07 | VIOLATED |
+| `_pipe3` | 5800.02 | 3.20 | +0.01 | MET |
+| `_pipe4` | 6826.94 | 3.22 | +0.00 | MET |
+
+**Sobel**
+
+| Variant | Area | Arrival | Slack | Result |
+|---|---:|---:|---:|---|
+| base (combinational) | 6348.28 | 2.90 | +0.00 | MET |
+| `_pipe3` | 6667.39 | 3.23 | +0.00 | MET |
+| `_pipe4` | 7079.86 | 3.15 | +0.01 | MET |
+
+3 ns 下 RGB base 已經 fail；`_pipe3` 面積比 `_pipe4` 小，slack 也差不多，
+是 RGB 在 3 ns 的首選。Sobel `_pipe4` slack 最大，但 `_pipe3` 也可以。
+所有 3 ns 的 slack 都接近 0，這是 synthesis-only；top 整合/布局後建議用
+3.3–3.5 ns 當討論起點。
+
+### GLS
+
+`_pipe4` 的 5 ns netlist + SDF 已用 `ncverilog` + `tsmc13.v` 跑過：
+
+| Module | GLS | Annotation |
+|---|---|---|
+| `rgb_to_gray_pipe4` | PASS 20,008 | 0 Errors |
+| `sobel_pipe4` | PASS 50,009 | 0 Errors |
+
+GLS TB 用較慢的 clock（20 ns）取樣，讓 SDF 的 5 ns 路徑有足夠時間穩定；
+這驗證功能與 SDF annotation，timing signoff 仍以 DC slack 為準。
 
 ## 整合注意事項
 
 - 這些檔案的 module 名稱故意保持 `rgb_to_gray` / `sobel`，所以不能同時
   編譯兩個 variant；一次只能選一個檔案。
+- 5 ns 目標：直接用 base combinational 版本最省面積；若 top 還有額外 mux
+  或 C 想留 margin，再用 `_pipe4`。
+- 3 ns 目標：RGB 用 `_pipe3`（面積較小、slack +0.01），Sobel 用 `_pipe4`
+  （slack +0.01）；實際整合建議先抓 3.3–3.5 ns。
 - 選定版本後，C 的 top 必須依該版本的 latency 調整 valid pipeline。
   `_pipe3` RGB 是 2 edges、`_pipe4` 是 3 edges；Sobel `_pipe2` 是 1 edge、
   `_pipe3` 是 2 edges、`_pipe4` 是 3 edges。
-- 如果 C 的 window generator 是 3 ns 等級，建議先用 `rgb_to_gray_pipe4` +
-  `sobel_pipe3` 量整體 slack，再決定要不要用面積較小的 `_pipe3` / `_pipe2`。
