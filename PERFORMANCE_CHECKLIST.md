@@ -32,7 +32,7 @@ Maintainer: all members — update **your own rows** only.
 | B | `mean_filter` | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 | B | `median_filter` | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 | B | `golden_model.py` | N/A | TBD | N/A | N/A | N/A | N/A | N/A | TBD |
-| C | `window_generator` | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+| C | `window_generator` | ✅ V4.5 | PASS 11/11 (128×128) + 10/10 (parameterized) + 3/3 (dummy independence) | 56365.56 | 2.08 ns | +17.71 ns | TBD | PASS SDF 11/11 each (full library and used-cell models) + 3/3 (dummy independence) | 2026-12-05 / `feat/c cf2abb3` |
 | C | `edge_detection_engine` (top) | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 | C | full-chip synthesis | TBD | — | TBD | TBD | TBD | TBD | TBD | TBD |
 | System | `pat1`–`pat4` RTL sim | TBD | TBD | — | — | — | — | — | TBD |
@@ -49,6 +49,12 @@ Maintainer: all members — update **your own rows** only.
   arrival −1.04 ns）。
 - 合成環境：DC `S-2021.06-SP2`、tsmc13 `slow`、20 ns；10 ns 是對最終版本
   重跑確認 slack，不是正式繳交設定。
+
+### C 的註記
+
+- V4.5 module-level synthesis: PDSD_server DC `S-2021.06-SP2`, `slow.db`, 20 ns. Results are recorded in the C handoff. The 10 ns result remains TBD.
+- Each 128×128 frame produced 16,384 windows. First and flush latency were both 130 cycles at downstream sampling. Top integration requires two independent instances.
+- Used-cell SDF annotation covered 2,643/2,643 paths and 8,828/8,828 timing checks. Full-library annotation covered 2,643/5,467 paths and 8,828/10,018 timing checks. No timing violations were reported in these unit GLS runs.
 
 ## 量測方式
 
@@ -98,3 +104,4 @@ SDF annotation 應顯示 `0 Errors`。
 | Date | Owner | Change |
 |---|---|---|
 | 2026-12-05 | A | 新增 checklist；填入 `rgb_to_gray` / `sobel` 的 server PPA、TB、GLS |
+| 2026-12-05 | C | 補上 `window_generator` V4.5 的 20 ns server PPA、unit TB、SDF GLS 與 latency |
