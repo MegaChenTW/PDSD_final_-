@@ -1,0 +1,406 @@
+I.
+
+Problem Description
+
+Edge detection finds the places in an image where the brightness changes sharply. In this
+problem, you are asked to implement an Edge Detection Engine (edge_detection_engine). The input
+is a 128×128 color image. The circuit converts each pixel to grayscale, filters the grayscale image
+with either a 3×3 mean filter or a 3×3 median filter, and then applies the Sobel operator. The
+outputs are the vertical edge map edge_x and the horizontal edge map edge_y. Detailed
+specifications for this circuit are described in Section 2.3. Each group must design and verify their
+solution according to the design specifications in the following sections.
+
+II.
+
+Design Specification
+
+2.1 System Block Diagram
+
+Fig. 1
+
+2.2 I/O interface
+Signal Name
+
+I/O
+
+Width
+
+Description
+
+clk
+
+I
+
+1
+
+Clock signal (positive edge trigger).
+
+rst
+
+I
+
+1
+
+Reset signal (active high, asynchronous).
+
+rgb_in
+
+I
+
+24
+
+Color pixel. One pixel is transferred in one clock cycle while i_valid
+is high. rgb_in[23:16] is R, rgb_in[15:8] is G, and rgb_in[7:0] is B.
+
+i_valid
+
+I
+
+1
+
+Input valid signal. When it is high, rgb_in is one pixel of the image.
+
+mode
+
+I
+
+1
+
+Filter selection. 0 selects the 3×3 mean filter. 1 selects the 3×3
+median filter. mode is constant for the whole frame.
+
+edge_x
+
+O
+
+8
+
+Horizontal Sobel result of the current output pixel. The value is 255
+when |Gx| > 128, and 0 otherwise. It is compared only while o_valid
+is high.
+
+edge_y
+
+O
+
+8
+
+Vertical Sobel result of the current output pixel. The value is 255
+when |Gy| > 128, and 0 otherwise. It is compared only while o_valid
+is high.
+
+o_valid
+
+O
+
+1
+
+Output valid signal. Each cycle in which o_valid is high delivers one
+output pixel, in raster order. A frame produces exactly 16384 such
+cycles.
+
+2.3 System function description
+The image has 128 rows and 128 columns, so one frame contains 128 × 128 = 16384 pixels.
+Pixel 0 is the upper-left pixel (x = 0, y = 0). The index then increases from left to right. At the end
+of a row it continues at the first pixel of the next row.
+After reset is released, the testbench asserts i_valid and sends one RGB pixel on every clock
+cycle. rgb_in contains the whole pixel: bits [23:16] are R, bits [15:8] are G, and bits [7:0] are B.
+After 16384 pixels, i_valid returns to low. mode does not change while that frame is being
+processed. pat1 and pat2 are processed with mode = 0. pat3 and pat4 are processed with mode = 1.
+
+Fig. 2
+The first operation is grayscale conversion. It uses the integer formula
+gray = (77 × R + 150 × G + 29 × B) >> 8
+The shift discards the low 8 bits. There is no rounding. The grayscale image is still 128×128.
+Both the filter and the Sobel operator use a 3×3 window. A sample that lies outside the
+128×128 image is 0. The nine samples are arranged as follows, and w4 is the pixel whose result is
+being computed.
+
+Fig. 3
+When mode is 0, the filter replaces w4 with the integer mean of the nine samples. The sum is
+divided by 9 and the remainder is discarded. When mode is 1, the nine samples are sorted into
+nondecreasing order and w4 is replaced by the fifth sample, which is the median. The filtered image
+is 128×128. It is not stored as a 130×130 image. The zero samples exist only as the neighbors of a
+border pixel.
+The Sobel operator reads the filtered image through a second 3×3 window, again with zeros
+outside the image. The two kernels are
+
+Fig. 4
+Gx = −w0 + w2 − 2×w3 + 2×w5 − w6 + w8. Gy = −w0 − 2×w1 − w2 + w6 + 2×w7 + w8. If
+the absolute value of Gx is greater than 128, edge_x is 255; otherwise edge_x is 0. The same
+comparison with Gy produces edge_y. A value equal to 128 is therefore 0. Both results belong to
+the same output pixel and are presented in the same cycle as o_valid.
+The number of cycles from the first input pixel to the last output pixel is not specified. The
+testbench records an output whenever o_valid is high, including cycles in which input pixels are
+still being sent. The 16384 recorded pixels must be in raster order and must match the golden file.
+An architecture that buffers the whole frame before producing the first output is acceptable if the
+values are correct.
+
+2.4 Timing Specifications
+
+Fig. 5
+a. At time T1, reset has been held high and is released. In the provided testbench, rst is held high for
+four rising clock edges and is then driven low on the falling edge. The circuit uses the positive edge
+of clk. rst is active high and is implemented as an asynchronous reset.
+b. At time T2, the testbench begins to send the color image, 16384 pixels in total. One pixel is sent
+on each clock cycle, launched from the falling edge. i_valid is high throughout this transfer, and
+rgb_in carries R, G, and B together. mode is already stable at the value required by that pattern.
+c. At time T3, the testbench has sent the last pixel and drives i_valid low. rgb_in is no longer used.
+The circuit may still be producing output pixels after T3.
+d. At time T4, o_valid is high for an output pixel. T4 is not a fixed number of cycles after T2. It
+may occur before T3. On every cycle where o_valid is high, edge_x and edge_y are the Sobel
+results of the next golden pixel. The testbench compares them in the order it receives them. o_valid
+does not need to stay continuously high; it only needs to be asserted for exactly 16384 cycles per
+frame.
+e. At time T5, the 16384th output pixel has been accepted. The testbench then finishes the
+comparison for that pattern. Before starting the next pattern, the testbench asserts rst again. After all
+four provided patterns have been checked, the simulation terminates.
+Friendly reminder: Appendix B uses a 4×4 image so that the arithmetic can be checked by
+hand. The circuit required by this project processes a 128×128 image, one 24-bit pixel per
+clock cycle.
+
+III. Performance evaluation
+Fundamental Requirements:
+(a) RTL simulation passes all the provided patterns,
+(b) Synthesis is successfully completed, and the gate-level simulation result is correct.
+≫ Reach Grade A
+Total score = Area × (gate-level simulation time)
+
+the lower the score, the higher the ranking
+For area:
+After synthesis, open report/area.log and record the Total cell area. That number is the Area
+used in the score.
+For simulation time:
+
+Fig. 6
+After the gate-level simulation, the log prints TOTAL cycles and CLK_PERIOD, as illustrated
+above. The simulation time is TOTAL cycles × CLK_PERIOD, in nanoseconds. The numbers in
+Fig. 6 only show where to read them. The four patterns run in one testbench, so there is one
+simulation time.
+Every pattern must be simulated under the same clock period. The period is the value written in
+tb.v, and the same period must be used in edge_detection_engine.sdc.
+
+IV.
+
+Appendix
+
+Appendix A describes the provided design files. Appendix B gives one worked pattern. That
+pattern is not included in the testbench of this project.
+(a) Appendix A – Design files
+1. The files provided for this design are listed below.
+File names
+
+Description
+
+edge_detection_engine.v
+
+The design file already declares the input and output ports of the Edge
+Detection Engine. Use this file as the basis of the design. You cannot change
+the input or output ports.
+
+tb.v
+
+One testbench runs pat1, pat2, pat3, and pat4 in that order. pat1 and pat2 use
+mode 0. pat3 and pat4 use mode 1. The clock period may be changed only at
+the marked localparam in tb.v.
+
+pattern/pat/pat1.pat ~ pat4.pat
+
+Color images used by the testbench. The first line is 16384. Each following
+line is one pixel, written as three decimal integers R G B. These files are read
+by the testbench and do not need a separate compile option.
+
+pattern/golden/pat1.pat ~ pat4.pat
+
+Expected edge maps. The first line is 16384. Each following line is edge_x and
+edge_y, each either 0 or 255. These files are read by the testbench and do not
+need a separate compile option.
+
+edge_detection_engine.sdc
+
+Design Compiler constraint file. The clock period may be changed only at the
+marked cycle setting. Do not modify the other constraints.
+
+DC_syn.tcl
+
+Enter source DC_syn.tcl in Design Compiler to synthesize the design and write
+the reports, netlist, and SDF.
+
+.synopsys_dc.setup
+
+Initialization file used when Design Compiler is started in the synthesis
+directory. The search_path line is given below this table.
+
+2. There will be hidden patterns for verification by the TAs.
+3. The RTL simulation command, executed in the SIM directory:
+ncverilog tb.v +access+r
+4. The gate-level simulation command, executed in the SIM directory:
+ncverilog tb.v +access+r +define+GLS
+5. The synthesis command, excuted in the SYN directory:
+dc_shell -f DC_syn.tcl
+(b) Appendix B – test sample
+The following 4×4 image is not one of pat1 through pat4. It is given so the arithmetic can be
+checked by hand. The red pixel at row 1, column 1 is a single impulse on an otherwise gray step.
+RGB pixels, listed as (R, G, B). Row 0 is the top row.
+( 20, 20, 20)
+( 20, 20, 20)
+( 20, 20, 20)
+( 20, 20, 20)
+
+( 20, 20, 20)
+(255, 0, 0)
+( 20, 20, 20)
+( 20, 20, 20)
+
+(180,180,180)
+(180,180,180)
+(180,180,180)
+(180,180,180)
+
+(180,180,180)
+(180,180,180)
+(180,180,180)
+(180,180,180)
+
+The grayscale image, using gray = (77×R + 150×G + 29×B) >> 8, is
+20
+20
+20
+20
+
+20
+76
+20
+20
+
+180
+180
+180
+180
+
+180
+180
+180
+180
+
+Consider the window centered on the impulse, grayscale value 76. This window is inside the
+image, so none of its samples is a padding zero. The nine samples, in window order, are 20, 20, 180,
+20, 76, 180, 20, 20, and 180. Their sum is 716, and 716 / 9 = 79 with a remainder of 5, so the mean
+is 79. Sorted into nondecreasing order they are 20, 20, 20, 20, 20, 76, 180, 180, 180, so the median
+is 20.
+Applying the mean filter to every pixel, with zeros outside the image, gives
+15
+19
+19
+8
+
+55
+79
+79
+48
+
+90
+132
+132
+84
+
+80
+120
+120
+80
+
+The Sobel results for this mean-filtered image, using |G| > 128, are
+255
+255
+255
+255
+
+edge_x
+255
+0
+255 255
+255 255
+255
+0
+
+255
+255
+255
+255
+
+0
+0
+0
+0
+
+edge_y
+255 255
+0 255
+0 255
+255 255
+
+255
+0
+0
+255
+
+Applying the median filter to the same grayscale image gives
+0
+20
+20
+0
+
+20
+20
+20
+20
+
+76
+180
+180
+20
+
+0
+180
+180
+0
+
+The impulse has been replaced by 20. The Sobel results for this median-filtered image are
+0
+0
+0
+0
+
+edge_x
+255
+0
+255 255
+255 255
+255
+0
+
+255
+255
+255
+255
+
+0
+0
+0
+0
+
+edge_y
+255 255
+0 255
+255 255
+255 255
+
+255
+255
+255
+255
+
+The two modes do not produce the same edge maps. A design must follow the mode input of
+the frame being tested.
+
+
