@@ -1,0 +1,32 @@
+ 
+****************************************
+Report : area
+Design : window_generator
+Version: S-2021.06-SP2
+Date   : Sat Dec  5 16:42:28 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'window_generator' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    slow (File: /mnt3/CBDK_IC_Contest_v2.1/SynopsysDC/db/slow.db)
+
+Number of ports:                          186
+Number of nets:                          2611
+Number of cells:                         2435
+Number of combinational cells:            239
+Number of sequential cells:              2191
+Number of macros/black boxes:               0
+Number of buf/inv:                         22
+Number of references:                      31
+
+Combinational area:               2274.515970
+Buf/Inv area:                       84.869999
+Noncombinational area:           56158.479885
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (No wire load specified)
+
+Total cell area:                 58432.995856
+Total area:                 undefined
+1

@@ -1,0 +1,351 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 10
+Design : window_generator
+Version: S-2021.06-SP2
+Date   : Sat Dec  5 18:20:53 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: slow   Library: slow
+Wire Load Model Mode: top
+
+  Startpoint: col_reg[2] (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: col_reg[0] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  col_reg[2]/CK (DFFRX1)                   0.00 #     0.00 r
+  col_reg[2]/Q (DFFRX1)                    0.45       0.45 r
+  U109/Y (AND3X2)                          0.18       0.62 r
+  U108/Y (NAND4X1)                         0.13       0.75 f
+  U107/Y (NOR2X1)                          0.17       0.92 r
+  U84/Y (CLKINVX1)                         0.17       1.09 f
+  U86/Y (OAI21XL)                          0.48       1.57 r
+  U87/Y (NOR2X1)                           0.17       1.73 f
+  U125/Y (AO22X1)                          0.35       2.08 f
+  col_reg[0]/D (DFFRX1)                    0.00       2.08 f
+  data arrival time                                   2.08
+
+  clock clk (rise edge)                   20.00      20.00
+  clock network delay (ideal)              0.00      20.00
+  col_reg[0]/CK (DFFRX1)                   0.00      20.00 r
+  library setup time                      -0.21      19.79
+  data required time                                 19.79
+  -----------------------------------------------------------
+  data required time                                 19.79
+  data arrival time                                  -2.08
+  -----------------------------------------------------------
+  slack (MET)                                        17.71
+
+
+  Startpoint: col_reg[2] (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: col_reg[6] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  col_reg[2]/CK (DFFRX1)                   0.00 #     0.00 r
+  col_reg[2]/Q (DFFRX1)                    0.45       0.45 r
+  U109/Y (AND3X2)                          0.18       0.62 r
+  U108/Y (NAND4X1)                         0.13       0.75 f
+  U107/Y (NOR2X1)                          0.17       0.92 r
+  U84/Y (CLKINVX1)                         0.17       1.09 f
+  U86/Y (OAI21XL)                          0.48       1.57 r
+  U87/Y (NOR2X1)                           0.17       1.73 f
+  U117/Y (AO22X1)                          0.35       2.08 f
+  col_reg[6]/D (DFFRX1)                    0.00       2.08 f
+  data arrival time                                   2.08
+
+  clock clk (rise edge)                   20.00      20.00
+  clock network delay (ideal)              0.00      20.00
+  col_reg[6]/CK (DFFRX1)                   0.00      20.00 r
+  library setup time                      -0.21      19.79
+  data required time                                 19.79
+  -----------------------------------------------------------
+  data required time                                 19.79
+  data arrival time                                  -2.08
+  -----------------------------------------------------------
+  slack (MET)                                        17.71
+
+
+  Startpoint: col_reg[2] (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: col_reg[5] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  col_reg[2]/CK (DFFRX1)                   0.00 #     0.00 r
+  col_reg[2]/Q (DFFRX1)                    0.45       0.45 r
+  U109/Y (AND3X2)                          0.18       0.62 r
+  U108/Y (NAND4X1)                         0.13       0.75 f
+  U107/Y (NOR2X1)                          0.17       0.92 r
+  U84/Y (CLKINVX1)                         0.17       1.09 f
+  U86/Y (OAI21XL)                          0.48       1.57 r
+  U87/Y (NOR2X1)                           0.17       1.73 f
+  U120/Y (AO22X1)                          0.35       2.08 f
+  col_reg[5]/D (DFFRX1)                    0.00       2.08 f
+  data arrival time                                   2.08
+
+  clock clk (rise edge)                   20.00      20.00
+  clock network delay (ideal)              0.00      20.00
+  col_reg[5]/CK (DFFRX1)                   0.00      20.00 r
+  library setup time                      -0.21      19.79
+  data required time                                 19.79
+  -----------------------------------------------------------
+  data required time                                 19.79
+  data arrival time                                  -2.08
+  -----------------------------------------------------------
+  slack (MET)                                        17.71
+
+
+  Startpoint: col_reg[2] (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: col_reg[4] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  col_reg[2]/CK (DFFRX1)                   0.00 #     0.00 r
+  col_reg[2]/Q (DFFRX1)                    0.45       0.45 r
+  U109/Y (AND3X2)                          0.18       0.62 r
+  U108/Y (NAND4X1)                         0.13       0.75 f
+  U107/Y (NOR2X1)                          0.17       0.92 r
+  U84/Y (CLKINVX1)                         0.17       1.09 f
+  U86/Y (OAI21XL)                          0.48       1.57 r
+  U87/Y (NOR2X1)                           0.17       1.73 f
+  U121/Y (AO22X1)                          0.35       2.08 f
+  col_reg[4]/D (DFFRX1)                    0.00       2.08 f
+  data arrival time                                   2.08
+
+  clock clk (rise edge)                   20.00      20.00
+  clock network delay (ideal)              0.00      20.00
+  col_reg[4]/CK (DFFRX1)                   0.00      20.00 r
+  library setup time                      -0.21      19.79
+  data required time                                 19.79
+  -----------------------------------------------------------
+  data required time                                 19.79
+  data arrival time                                  -2.08
+  -----------------------------------------------------------
+  slack (MET)                                        17.71
+
+
+  Startpoint: col_reg[2] (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: col_reg[1] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  col_reg[2]/CK (DFFRX1)                   0.00 #     0.00 r
+  col_reg[2]/Q (DFFRX1)                    0.45       0.45 r
+  U109/Y (AND3X2)                          0.18       0.62 r
+  U108/Y (NAND4X1)                         0.13       0.75 f
+  U107/Y (NOR2X1)                          0.17       0.92 r
+  U84/Y (CLKINVX1)                         0.17       1.09 f
+  U86/Y (OAI21XL)                          0.48       1.57 r
+  U87/Y (NOR2X1)                           0.17       1.73 f
+  U124/Y (AO22X1)                          0.35       2.08 f
+  col_reg[1]/D (DFFRX1)                    0.00       2.08 f
+  data arrival time                                   2.08
+
+  clock clk (rise edge)                   20.00      20.00
+  clock network delay (ideal)              0.00      20.00
+  col_reg[1]/CK (DFFRX1)                   0.00      20.00 r
+  library setup time                      -0.21      19.79
+  data required time                                 19.79
+  -----------------------------------------------------------
+  data required time                                 19.79
+  data arrival time                                  -2.08
+  -----------------------------------------------------------
+  slack (MET)                                        17.71
+
+
+  Startpoint: col_reg[2] (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: col_reg[2] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  col_reg[2]/CK (DFFRX1)                   0.00 #     0.00 r
+  col_reg[2]/Q (DFFRX1)                    0.45       0.45 r
+  U109/Y (AND3X2)                          0.18       0.62 r
+  U108/Y (NAND4X1)                         0.13       0.75 f
+  U107/Y (NOR2X1)                          0.17       0.92 r
+  U84/Y (CLKINVX1)                         0.17       1.09 f
+  U86/Y (OAI21XL)                          0.48       1.57 r
+  U87/Y (NOR2X1)                           0.17       1.73 f
+  U123/Y (AO22X1)                          0.35       2.08 f
+  col_reg[2]/D (DFFRX1)                    0.00       2.08 f
+  data arrival time                                   2.08
+
+  clock clk (rise edge)                   20.00      20.00
+  clock network delay (ideal)              0.00      20.00
+  col_reg[2]/CK (DFFRX1)                   0.00      20.00 r
+  library setup time                      -0.21      19.79
+  data required time                                 19.79
+  -----------------------------------------------------------
+  data required time                                 19.79
+  data arrival time                                  -2.08
+  -----------------------------------------------------------
+  slack (MET)                                        17.71
+
+
+  Startpoint: col_reg[2] (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: col_reg[3] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  col_reg[2]/CK (DFFRX1)                   0.00 #     0.00 r
+  col_reg[2]/Q (DFFRX1)                    0.45       0.45 r
+  U109/Y (AND3X2)                          0.18       0.62 r
+  U108/Y (NAND4X1)                         0.13       0.75 f
+  U107/Y (NOR2X1)                          0.17       0.92 r
+  U84/Y (CLKINVX1)                         0.17       1.09 f
+  U86/Y (OAI21XL)                          0.48       1.57 r
+  U87/Y (NOR2X1)                           0.17       1.73 f
+  U122/Y (AO22X1)                          0.35       2.08 f
+  col_reg[3]/D (DFFRX1)                    0.00       2.08 f
+  data arrival time                                   2.08
+
+  clock clk (rise edge)                   20.00      20.00
+  clock network delay (ideal)              0.00      20.00
+  col_reg[3]/CK (DFFRX1)                   0.00      20.00 r
+  library setup time                      -0.21      19.79
+  data required time                                 19.79
+  -----------------------------------------------------------
+  data required time                                 19.79
+  data arrival time                                  -2.08
+  -----------------------------------------------------------
+  slack (MET)                                        17.71
+
+
+  Startpoint: col_reg[2] (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: state_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  col_reg[2]/CK (DFFRX1)                   0.00 #     0.00 r
+  col_reg[2]/Q (DFFRX1)                    0.45       0.45 r
+  U109/Y (AND3X2)                          0.18       0.62 r
+  U108/Y (NAND4X1)                         0.13       0.75 f
+  U107/Y (NOR2X1)                          0.17       0.92 r
+  U84/Y (CLKINVX1)                         0.17       1.09 f
+  U98/Y (OAI31XL)                          0.28       1.37 r
+  U96/Y (OAI211X1)                         0.16       1.53 f
+  U82/Y (CLKINVX1)                         0.08       1.62 r
+  U112/Y (OAI21XL)                         0.07       1.69 f
+  U110/Y (AO22X1)                          0.26       1.95 f
+  state_reg[0]/D (DFFRX1)                  0.00       1.95 f
+  data arrival time                                   1.95
+
+  clock clk (rise edge)                   20.00      20.00
+  clock network delay (ideal)              0.00      20.00
+  state_reg[0]/CK (DFFRX1)                 0.00      20.00 r
+  library setup time                      -0.21      19.79
+  data required time                                 19.79
+  -----------------------------------------------------------
+  data required time                                 19.79
+  data arrival time                                  -1.95
+  -----------------------------------------------------------
+  slack (MET)                                        17.84
+
+
+  Startpoint: step_cnt_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: step_cnt_reg[7]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  step_cnt_reg[0]/CK (DFFRX1)                             0.00 #     0.00 r
+  step_cnt_reg[0]/Q (DFFRX1)                              0.57       0.57 f
+  add_417/A[0] (window_generator_DW01_inc_2)              0.00       0.57 f
+  add_417/U1_1_1/CO (ADDHXL)                              0.19       0.76 f
+  add_417/U1_1_2/CO (ADDHXL)                              0.16       0.92 f
+  add_417/U1_1_3/CO (ADDHXL)                              0.16       1.09 f
+  add_417/U1_1_4/CO (ADDHXL)                              0.16       1.25 f
+  add_417/U1_1_5/CO (ADDHXL)                              0.16       1.42 f
+  add_417/U1_1_6/CO (ADDHXL)                              0.16       1.57 f
+  add_417/U1/Y (XOR2X1)                                   0.13       1.71 f
+  add_417/SUM[7] (window_generator_DW01_inc_2)            0.00       1.71 f
+  U114/Y (OAI2BB2XL)                                      0.20       1.90 f
+  step_cnt_reg[7]/D (DFFRX1)                              0.00       1.90 f
+  data arrival time                                                  1.90
+
+  clock clk (rise edge)                                  20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  step_cnt_reg[7]/CK (DFFRX1)                             0.00      20.00 r
+  library setup time                                     -0.21      19.79
+  data required time                                                19.79
+  --------------------------------------------------------------------------
+  data required time                                                19.79
+  data arrival time                                                 -1.90
+  --------------------------------------------------------------------------
+  slack (MET)                                                       17.89
+
+
+  Startpoint: col_reg[3] (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: w0_reg[0] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  col_reg[3]/CK (DFFRX1)                   0.00 #     0.00 r
+  col_reg[3]/Q (DFFRX1)                    0.54       0.54 f
+  U144/Y (OR4X1)                           0.44       0.98 f
+  U143/Y (OR4X1)                           0.54       1.52 f
+  U92/Y (AND2X2)                           0.23       1.75 f
+  w0_reg[0]/RN (DFFTRX1)                   0.00       1.75 f
+  data arrival time                                   1.75
+
+  clock clk (rise edge)                   20.00      20.00
+  clock network delay (ideal)              0.00      20.00
+  w0_reg[0]/CK (DFFTRX1)                   0.00      20.00 r
+  library setup time                      -0.34      19.66
+  data required time                                 19.66
+  -----------------------------------------------------------
+  data required time                                 19.66
+  data arrival time                                  -1.75
+  -----------------------------------------------------------
+  slack (MET)                                        17.90
+
+
+1
