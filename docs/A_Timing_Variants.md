@@ -94,9 +94,29 @@ vvp /tmp/tb_sobel_pipe.vvp
 | `sobel_pipe4` | PASS | 50,009 |
 
 TB 是一拍送一筆、back-to-back，因此也驗證了 throughput = 1 pixel/cycle。
-另外四個新版本都跑過 1,000,000 筆 random，全部 PASS。
-因為 server SSH 目前不通，這四個新版本尚未做 5 ns 合成與 SDF GLS；
+另外五個新版本都跑過 1,000,000 筆 random，全部 PASS。
+因為 server SSH 目前不通，這些新版本尚未做 5 ns 合成與 SDF GLS；
 server 恢復後要補 area/arrival/slack 與 GLS 結果。
+
+### 由既有 20 ns 合成路徑推算
+
+20 ns 合成時量到的 combinational 路徑大約是：
+
+```text
+RGB : R+2G 1.97 ns -> 77 multiplier 4.40 ns -> final add 1.50 ns
+Sobel: 差值 1.08 ns -> 第一階加總 1.31 ns -> 最終加總 2.91 ns -> threshold 1.83 ns
+```
+
+因此：
+
+- RGB `_pipe3` 的單一 stage 最長是 77 multiplier（約 4.4 ns），5 ns 應該
+  勉強可以；`_pipe4` 把 77 拆開後每級更短，安全邊界較大。
+- Sobel `_pipe2` 的 S2 仍包含「第一階＋最終＋threshold」，約 6 ns，**不建議**
+  用來追 5 ns。
+- Sobel `_pipe3` 的 S3 約 4.7 ns，5 ns 很緊；`_pipe4` 把 final adder 和
+  threshold 切開，每級約 2–3 ns，是比較安全的選擇。
+
+以上是從既有合成路徑拆解的估算，實際 PPA 仍以 server 5 ns 合成為準。
 
 ## 整合注意事項
 
