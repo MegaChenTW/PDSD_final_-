@@ -50,6 +50,22 @@ Maintainer: all members — update **your own rows** only.
 - 合成環境：DC `S-2021.06-SP2`、tsmc13 `slow`、20 ns；10 ns 是對最終版本
   重跑確認 slack，不是正式繳交設定。
 
+### A — 5 ns timing variants
+
+詳細設計與 latency 見 [`docs/A_Timing_Variants.md`](docs/A_Timing_Variants.md)。
+這幾個版本用檔名 `_{approach}` 區分，module 名稱仍是 `rgb_to_gray` / `sobel`。
+
+| Variant | Stages | Latency | Unit TB | Area | Arrival | Slack @5 ns | Server 5 ns |
+|---|---:|---:|---|---:|---:|---:|---|
+| `rgb_to_gray_pipe3` | 3 | 2 | PASS 20,008 + 1M | TBD | TBD | TBD | pending |
+| `rgb_to_gray_pipe4` | 4 | 3 | PASS 20,008 + 1M | TBD | TBD | TBD | pending |
+| `sobel_pipe2` | 2 | 1 | PASS 50,009 + 1M | TBD | TBD | TBD | pending |
+| `sobel_pipe3` | 3 | 2 | PASS 50,009 + 1M | TBD | TBD | TBD | pending |
+| `sobel_pipe4` | 4 | 3 | PASS 50,009 + 1M | TBD | TBD | TBD | pending |
+
+`Latency` 是 input 被取樣後，`o_valid` 在第幾個 rising edge 變高。
+5 ns 合成與 GLS 目前因 server SSH timeout 尚未完成；恢復後補實測值。
+
 ## 量測方式
 
 ### Area / timing
