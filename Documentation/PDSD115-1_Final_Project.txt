@@ -1,0 +1,1222 @@
+115-1 PDSD Final Project
+Guidelines
+
+NSYSUEE-PDSD
+
+1
+
+Grouping
+◼
+
+Based on the group you decided at the
+beginning of the semester.
+◼ Project Proposal Presentation
+◼ Progress Presentation
+◼ Final Project Report
+
+NSYSUEE-PDSD
+
+2
+
+Design Considerations
+◼
+
+Hardware Optimization
+◼
+◼
+
+◼
+
+Control Complexity
+◼
+
+◼
+
+Parallel computing (time concern)
+Hardware sharing (area concern)
+Combinational VS. Sequential
+
+Flexible Usage of EDA Tools
+◼
+
+NSYSUEE-PDSD
+
+Try different synthesis constraints.
+
+3
+
+Human–AI Collaboration
+◼
+
+◼
+◼
+
+◼
+◼
+
+◼
+
+Use generative AI as a collaborative partner
+rather than a replacement for engineering
+reasoning.
+Explore alternative algorithms, architectures,
+and optimization strategies with AI assistance.
+Critically evaluate AI-generated suggestions
+and justify design decisions.
+Utilize AI to assist in debugging, testbench
+development, and verification.
+Validate AI-generated solutions using
+simulation and synthesis results.
+Document meaningful Human–AI interactions
+and reflect on their effectiveness.
+
+NSYSUIICD-MWWu
+
+4
+
+NSYSUIICD-MWWu
+
+5
+
+Schedule
+◼
+
+◼
+
+W0 - Topic Announcement (2026/11/27)
+W2 - Proposal Presentation (2026/12/11)
+◼
+
+◼
+◼
+
+Video submission and on-stage presentation are required for
+each group. ​
+
+W4 - Video of Current Progress (2026/12/21 09:00)
+W5 - Final Project Report (2026/12/28 09:00)
+◼
+◼
+
+Electronic document report (pdf).
+All relevant files (Verilog codes, testbenches, sdf, etc.)
+
+NSYSUEE-PDSD
+
+6
+
+Proposal Presentation Slides
+Page
+
+Content
+
+1
+
+Team name and members. (Please list the team leader‘s name)
+
+2
+
+Algorithms of your circuit to be designed, and Their Pro’s and Con’s
+
+3
+
+System architecture of your circuit to be designed, and Their Pro’s and Con’s
+
+4
+
+Human–AI Collaboration Plan
+
+5
+
+Known and to-be-learned issues
+
+6
+
+To-do list and team member job assignments
+
+7
+
+Project work schedule (in Gantt chart format)
+
+8
+
+Potential problems and expected solutions
+
+NSYSUEE-PDSD
+
+7
+
+Human–AI Collaboration Plan
+Initial design ideas proposed by team
+members
+◼ Planned use of generative AI in the
+design process
+◼ Tasks to be performed independently by
+team members
+◼ Tasks to be supported by AI
+◼ Strategies for evaluating and validating
+AI-generated suggestions
+◼ Potential risks and limitations of AIassisted design
+◼
+
+8
+
+Video Submission
+◼
+
+Please pre-record your proposal presentation videos
+before the class on 12/11. Upload the videos to
+YouTube and submit the links to TAs.
+◼
+◼
+
+◼
+
+All group YouTube links will be shared on the course
+website. Within one week, everyone should provide
+feedback on other presentations for mutual learning.
+◼
+
+◼
+◼
+
+◼
+
+Record video in English.
+10 minutes for video.
+
+Best 3 groups.
+Feedback to 3 groups.
+Rate the presentations of all other groups (excluding your
+own) based on the assessment criteria provided.
+
+The peer review feedback form will be announced.
+
+NSYSUEE-PDSD
+
+9
+
+On-stage Presentation
+◼
+
+For on-stage presentations for proposal
+presentation.
+◼
+◼
+
+6minutes for presentation, 3 minutes for Q&A.
+Each group is required to submit their slides by
+noon on 12/10.
+
+10
+
+Video of Current Progress (Slides)
+Page
+
+Content
+
+1
+
+Team name and members. (Please list the team leader‘s name)
+
+2
+
+Specifications of the circuit (circuit area, total computation time, improvement
+targets)
+
+3
+
+Algorithms of your circuit to be designed, and Their Pro’s and Con’s
+
+4
+
+System architecture of your circuit to be designed, and Their Pro’s and Con’s
+
+5
+
+Known and to-be-learned issues
+
+6-7
+
+Current logic synthesis and post-synthesis verification results
+
+8
+
+Human–AI Collaboration Progress
+
+9
+
+To-do list and team member job assignments
+
+10
+
+Project work schedule (in Gantt chart format)
+
+11
+
+Potential problems and expected solutions
+
+NSYSUEE-PDSD
+
+11
+
+Human–AI Collaboration
+Progress
+◼
+◼
+◼
+◼
+◼
+◼
+
+Representative AI-assisted design, debugging,
+or verification activities
+Comparison of human-proposed and AIsuggested solutions
+Errors, limitations, or inappropriate
+suggestions identified in AI-generated outputs
+Modifications made by team members and
+their justifications
+Supporting evidence from simulation,
+synthesis, or verification
+Lessons learned from Human–AI collaboration
+
+12
+
+Video Submission
+◼
+
+Please pre-record your current progress before the
+class on 12/21 9AM. Upload the videos to YouTube
+and submit the links to TAs.
+◼
+◼
+
+◼
+
+All group YouTube links will be shared on the course
+website. Within one week, everyone should provide
+feedback on other presentations for mutual learning.
+◼
+
+◼
+◼
+
+◼
+
+Record video in English.
+10 minutes for video.
+
+Best 3 groups.
+Feedback to 3 groups.
+Rate the presentations of all other groups (excluding your
+own) based on the assessment criteria provided.
+
+The peer review feedback form will be announced.
+
+NSYSUEE-PDSD
+
+13
+
+Reward for Citation of Your Proposed
+Solutions
+◼
+
+Encourage teams to share and learn from
+each together.
+
+◼
+
+If your design uses other teams’
+idea/algorithm/architecture…, please cite and
+clearly indicate their team information in your
+presentations and final project report.
+◼
+
+◼
+
+NSYSUEE-PDSD
+
+We will calculate the citation count of each team
+for additional bonus points.
+Used to detect plagiarism
+
+14
+
+Final Project Report Content
+◼
+◼
+
+◼
+◼
+
+◼
+◼
+◼
+◼
+
+◼
+◼
+
+Names of team leader and team members
+Member contributions and job assignment (must be signed in the cover
+page by each member to confirm that the report content and
+contribution percentage are correct)
+Abstract of your design and its implementation
+Introduction and explanation of your circuit algorithms
+Introduction and explanation of your circuit architecture
+Verification process of your design
+Logic synthesis process and adopted synthesis parameter setting
+Logic synthesis and verification results
+◼
+Circuit area (attach screenshots to prove)
+◼
+Simulation time of each testbench (attach screenshots to prove)
+◼
+Circuit area × (the sum of simulation times under pat1~pat4)
+◼
+Waveforms and correctness explanations
+Human–AI Collaboration
+Reflections and discussions (At least 500 words for each member)
+
+NSYSUEE-PDSD
+
+15
+
+Final Project Report Content
+◼
+
+Human–AI Collaboration: Process, Evidence, and
+Reflection
+◼
+◼
+◼
+◼
+◼
+◼
+◼
+◼
+◼
+
+◼
+
+Roles and responsibilities of team members and AI throughout
+the project
+Representative AI interactions, including prompts and AI
+responses
+Comparison of human-proposed and AI-assisted design
+alternatives
+Critical evaluation of AI-generated suggestions
+Design modifications and corresponding engineering
+justifications
+AI-assisted debugging and verification experiences
+Supporting simulation and synthesis evidence
+Impact of AI collaboration on design quality, productivity, and
+learning
+Limitations of AI and lessons learned
+
+Appendix: AI Collaboration Logs (AI-logs)
+◼
+
+Provide representative AI interaction records and supporting
+evidence to demonstrate the Human–AI collaboration process.
+16
+
+Reflections and Discussions
+◼
+
+Each team member must provide an individual
+reflection of at least 500 words addressing the
+following questions:
+1.
+2.
+3.
+4.
+5.
+6.
+7.
+
+◼
+
+How did you personally collaborate with AI during the project?
+Which engineering tasks did you perform independently, and
+which tasks were supported by AI?
+What was the most valuable suggestion provided by AI, and why?
+Did you encounter any incorrect, misleading, or inappropriate AIgenerated suggestions? How did you identify and address them?
+How did you verify the correctness and effectiveness of AIgenerated solutions?
+How did Human–AI collaboration influence your understanding
+of digital circuit design, debugging, and verification?
+What would you do differently when collaborating with AI in
+future engineering projects?
+
+Your reflection should include specific examples
+from your own project rather than general
+descriptions of the advantages or disadvantages of
+AI.
+
+NSYSUIICD-MWWu
+
+17
+
+Team Contributions And Job Assignment
+
+NSYSUEE-PDSD
+
+18
+
+Abstract of Design and
+Implementation
+Has RTL(pre-synthesis) verification passed?
+
+If answered "Failed", please explain the current status of the
+RTL verification results.
+
+Has gate-level(post-synthesis) verification passed?
+
+If answered "Failed", please explain the current status of the
+gate-level verification results.
+
+Clock period (ns)
+Area (um2)
+Power (mW)
+Simulation time (ns)
+(Gate-level Simulation)
+Have you referenced the design concepts or architectures of
+other groups?
+
+Note: If answered “Yes”, please provide details in the report.
+
+Coding style check and enhancement?
+
+Note: If answered “Yes”, please provide details in the report.
+
+Code coverage evaluation and enhancement?
+
+Note: If answered “Yes”, please provide details in the report.
+
+Other significant features
+
+Note: Please provide details in the report.
+
+NSYSUEE-PDSD
+
+Contribution Percentage Explanation
+◼
+
+◼
+
+◼
+
+◼
+
+◼
+
+Personal Project Score = Team Score × # Members × Contribution
+Percentage
+If a group member refuses to sign the final project report due to a
+low contribution percentage, and attempts to delay the submission,
+his/her personal project score will be calculated as 0 points.
+However, this must be accompanied by an explanation and also
+proof.
+Contribution percentages: A/B/C = 45% / 40% / 15%. If Student C
+refuses to sign, C’s final project score will be 0 points, and the
+adjusted contribution percentages for the group will be: A/B/C =
+45% / 40% / 0%. The # Group Member will still be calculated as 3
+members.
+If the above situation occurs, Students A and B must email the TA
+to explain the details and attach the relevant communication
+records among group members, along with their signatures to
+indicate responsibility.
+If Student C has any objections, they may also email the TA before
+the final grade is confirmed to explain their concerns (including
+relevant communication records and evidence of actual
+contributions). If necessary, the entire group may be asked to come
+in for further clarification.
+
+NSYSUEE-PDSD
+
+20
+
+Final Project Topic:
+Edge Detection Engine
+
+NSYSUEE-PDSD
+
+21
+
+Outline
+Introduction
+◼ Specification
+◼
+
+◼
+
+◼
+
+I/O Interface
+
+◼
+
+System Block Diagram
+
+System Description
+◼
+
+Edge Detection Engine
+
+Synthesis
+◼ Grading Criteria
+◼
+
+NSYSUEE-PDSD
+
+22
+
+Introduction
+
+NSYSUEE-PDSD
+
+23
+
+Introduction
+◼
+
+Edge detection simplifies image data into
+structural contours, enabling efficient object
+localization, defect inspection, and lower
+hardware resource overhead in downstream
+stages.
+edge_y
+Vertical Edges
+
+edge_x
+Horizontal Edges
+NSYSUEE-PDSD
+
+24
+
+Introduction
+◼
+
+Sobel edge detector is sensitive to noise.
+Without filtering the image first, the edge map
+is poor.
+
+NSYSUIICD-MWWu
+
+25
+
+Introduction
+◼
+
+Placing the filter in front of the Sobel circuit
+reduces the noise, so object edges can be
+detected correctly.
+
+NSYSUIICD-MWWu
+
+26
+
+Introduction
+◼
+
+◼
+
+RGB images contain three color channels (R,
+G, and B).
+To reduce hardware complexity, the RGB
+image is converted into a grayscale image
+before processing.
+
+NSYSUIICD-MWWu
+
+27
+
+End-to-End Image Processing
+Pipeline
+◼
+
+Sensor Capture → RGB Reconstruction →
+Grayscale Conversion → Noise Filtering →
+Edge Detection → Feature Extraction.
+
+◼
+
+In this project, you are required to design and
+implement an image processing circuit
+consisting of RGB-to-grayscale conversion,
+spatial filtering, and Sobel edge detection.
+
+NSYSUEE-PDSD
+
+28
+
+Noises
+◼
+
+In this project, Gaussian noise and saltand-pepper noise are mainly considered.
+
+NSYSUIICD-MWWu
+
+29
+
+Gaussian Noise
+◼
+
+It comes from thermal and electronic noise in
+the image sensor and readout circuit. It
+randomly increases or decreases the intensity
+of every pixel.
+
+NSYSUIICD-MWWu
+
+30
+
+Gaussian Noise
+◼
+
+The larger the σ, the greater the variation in
+pixel brightness.
+
+NSYSUIICD-MWWu
+
+31
+
+Salt-and-Pepper Noise
+◼
+
+It comes from defective pixels or bit errors
+during transmission. It turns a small number
+of pixels completely black or white.
+
+NSYSUIICD-MWWu
+
+32
+
+Salt-and-Pepper Noise
+◼
+
+The larger the p, the more pixels are replaced
+by pure black or white.
+
+NSYSUIICD-MWWu
+
+33
+
+Design Overview
+◼
+
+The input is one 128×128 color image.
+Each pixel has 8-bit R, G, and B.
+
+◼
+
+Two filters are required. function_sel = 0
+selects the mean filter. function_sel = 1
+selects the median filter.
+
+◼
+
+The provided test images may contain
+salt-and-pepper noises or Gaussian
+noises.
+
+NSYSUEE-PDSD
+
+34
+
+Design Overview
+◼
+
+The circuit has three stages.
+◼
+
+Convert each color pixel to grayscale.
+
+◼
+
+Filter the grayscale image with the selected
+3×3 filter.
+
+◼
+
+Apply Sobel detector to the filtered image
+and output edge_x and edge_y.
+
+NSYSUEE-PDSD
+
+35
+
+Design Overview
+◼
+
+The circuit has three stages.
+
+NSYSUEE-PDSD
+
+36
+
+Design Specification
+
+NSYSUEE-PDSD
+
+37
+
+I/O Interface
+◼
+◼
+◼
+
+rgb_in[23:16]=R, [15:8]=G, [7:0]=B
+Mode = 0 for mean filter operation
+Mode = 1 for median filter operation
+
+NSYSUEE-PDSD
+
+Signal name
+
+I/O
+
+Width
+
+clk
+
+I
+
+1
+
+rst
+
+I
+
+1
+
+i_valid
+
+I
+
+1
+
+rgb_in
+
+I
+
+24
+
+mode
+
+I
+
+1
+
+edge_x
+
+O
+
+8
+
+edge_y
+
+O
+
+8
+
+o_valid
+
+O
+
+1
+
+38
+
+System Block Diagram
+clk
+
+rst
+i_valid
+mode
+
+Testbench
+
+rgb_in
+8
+
+edge_x
+
+8
+
+edge_y
+
+24
+
+o_valid
+
+Block Diagram
+NSYSUEE-PDSD
+
+39
+
+DUT
+
+Timing Specification Diagram (1/2)
+◼
+◼
+
+rgb_in is driven on the falling edge of clk.
+mode remains constant throughout the
+processing of each image.
+
+NSYSUEE-PDSD
+
+Timing Specification Diagram
+40
+
+Timing Specification Diagram (2/2)
+◼
+
+◼
+
+edge_x and edge_y are valid only when
+o_valid = 1.
+The latency depends on your design.
+
+NSYSUEE-PDSD
+
+Timing Specification Diagram
+41
+
+System Description
+1.
+2.
+3.
+4.
+
+NSYSUEE-PDSD
+
+RGB to Gray
+Generate a 3x3 window
+Filter Operation
+Sobel Operation
+
+42
+
+RGB to Gray
+◼
+
+To reduce hardware cost and arithmetic
+complexity, the color image is first converted
+to grayscale.
+
+◼
+
+Several grayscale formulas exist. This design
+uses one fixed formula:
+
+NSYSUEE-PDSD
+
+43
+
+Zero Padding
+A ring of 0’s are added to the border of
+the 128×128 image.
+◼ Goal: make the output image after
+filtering still have 128×128 pixels.
+◼
+
+NSYSUEE-PDSD
+
+44
+
+Generate a 3×3 window (2/3)
+◼
+
+For Sobel edge detection and filtering
+operations, a 3×3 window is used to process
+the target pixel and its neighboring pixels.
+
+NSYSUEE-PDSD
+
+45
+
+0
+
+0
+
+0
+
+0
+
+Pixel
+0
+
+Pixel
+1
+
+0
+
+Pixel
+128
+
+Pixel
+129
+
+Current
+target
+pixel
+
+Generate a 3×3 window (3/3)
+◼
+
+Continuously slide the 3×3 window until all
+the image pixels are processed.
+
+NSYSUEE-PDSD
+
+46
+
+0
+
+0
+
+0
+
+Pixel
+0
+
+Pixel
+1
+
+Pixel
+2
+
+Pixel
+128
+
+Pixel
+129
+
+Pixel
+130
+
+Current
+target
+pixel
+
+Filter Operation (1/2)
+◼
+
+Mean Filter
+Replace the center pixel with the integer average
+of the nine values, which is obtained by dividing
+by 9 and discarding the remainder.
+◼ EX:
+𝟏 𝟏 𝟏
+𝟏𝟎 𝟐𝟎 𝟑𝟎
+3x3 window W= 𝟐𝟎 𝟒𝟎 𝟔𝟎 ⨀ 𝟏 𝟏 𝟏
+𝟏 𝟏 𝟏
+𝟑𝟎 𝟔𝟎 𝟗𝟎
+◼
+
+10+𝟐0+30+𝟐0+𝟒0+𝟔0+30+𝟔0+90
+𝑴𝒆𝒂𝒏 =
+=40
+9
+
+NSYSUEE-PDSD
+
+47
+
+Filter Operation (2/2)
+◼
+
+Median Filter
+◼
+
+◼
+
+Replace the center pixel with the median of the
+nine window values.
+EX:
+𝟏𝟎
+3x3 window W= 𝟐𝟎
+𝟑𝟎
+
+𝟐𝟎 𝟑𝟎
+𝟒𝟎 𝟔𝟎
+𝟔𝟎 𝟗𝟎
+
+sorting → 10, 20, 20, 30, 30​, 40, 60, 60, 90
+Median=30
+
+NSYSUEE-PDSD
+
+48
+
+Sobel Operation
+◼
+
+The Sobel Operation consists of two stages.
+◼
+
+◼
+
+NSYSUEE-PDSD
+
+The 3×3 pixel window is multiplied by the
+corresponding Sobel masks to calculate horizontal
+(Gx) and vertical (Gy) gradients.
+−𝟏 𝟎 𝟏
+𝐆𝐗 = 𝐖 ∗ −𝟐 𝟎 𝟐
+−𝟏 𝟎 𝟏
+−𝟏 −𝟐 −𝟏
+𝐆𝐘 = 𝐖 ∗ 𝟎
+𝟎
+𝟎
+𝟏
+𝟐
+𝟏
+Convert the result into a binary edge output.
+𝑮𝒙 > 128 ⇒ 𝒆𝒅𝒈𝒆_𝒙 = 𝟐𝟓𝟓, otherwise = 0
+𝑮𝒚 > 128 ⇒ 𝒆𝒅𝒈𝒆_𝒚 = 𝟐𝟓𝟓, otherwise =0
+49
+
+Summary
+◼
+
+Dataflow of the Overall Circuit
+
+NSYSUEE-PDSD
+
+50
+
+Synthesis
+TSMC130nm
+
+NSYSUEE-PDSD
+
+51
+
+Constraint File (.sdc)
+
+Modify the period to make the timing slack > 0
+NSYSUEE-PDSD
+
+52
+
+TCL File (.tcl)
+set SYN_DIR [file dirname [file normalize [info script]]]
+set RTL_DIR [file normalize $SYN_DIR/../RTL]
+
+file mkdir report
+file mkdir output
+
+source “DC_syn.tcl” we provided
+
+read_verilog $RTL_DIR/edge_detection_engine.v
+current_design edge_detection_engine
+link
+
+source -echo -verbose $SYN_DIR/edge_detection_engine.sdc
+set_fix_multiple_port_nets \
+-all \
+-buffer_constants [get_designs *]
+
+compile -map_effort high -area_effort high
+compile -map_effort high -area_effort high -inc
+report_area > report/area.log
+report_timing > report/timing.log
+report_qor > report/edge_detection_engine_syn.qor
+
+write -format ddc -hierarchy -output output/edge_detection_engine_syn.ddc
+write_sdf output/edge_detection_engine_syn.sdf
+write_file -format verilog -hierarchy -output output/edge_detection_engine_syn.v
+NSYSUEE-PDSD
+
+53
+
+Simulation
+◼
+
+In testbench
+
+◼
+
+Simulation time = # total cycles × period
+◼ The simulation result will show which pattern you
+used and how many cycles and the resulting
+simulation time
+◼ Each pattern will have its own simulation time.
+Please record them to evaluate your performance.
+
+NSYSUEE-PDSD
+
+54
+
+Grading Criteria (1/2)
+◼
+
+Functional Correctness
+
+◼
+
+Grade
+
+Description
+
+A
+
+Passes all testbenches (pat1 ~ pat4) for gatelevel simulation
+
+B
+
+Passes all testbenches (pat1 ~ pat4) for RTL
+simulation
+
+C
+
+Passes more than 50% of the cases under pat
+1–pat 4 for RTL simulation.
+
+D
+
+Passes less than 50% of the cases under pat
+1–pat 4 for RTL simulation.
+
+Hidden testbenches will also be used for solid
+verification.
+
+NSYSUEE-PDSD
+
+55
+
+Grading Criteria (2/2)
+◼
+
+Hardware Performance Point
+◼
+◼
+
+◼
+
+Only for groups who get Grade A.
+Cost Function (for gate level simulation):
+𝑨𝒓𝒆𝒂 × (𝒑𝒂𝒕 𝟏 𝒔𝒊𝒎𝒖𝒍𝒂𝒕𝒊𝒐𝒏 𝒕𝒊𝒎𝒆
++ 𝒑𝒂𝒕 𝟐 𝒔𝒊𝒎𝒖𝒍𝒂𝒕𝒊𝒐𝒏 𝒕𝒊𝒎𝒆
++ 𝒑𝒂𝒕 𝟑 𝒔𝒊𝒎𝒖𝒍𝒂𝒕𝒊𝒐𝒏 𝒕𝒊𝒎𝒆
++ 𝒑𝒂𝒕 𝟒 𝒔𝒊𝒎𝒖𝒍𝒂𝒕𝒊𝒐𝒏 𝒕𝒊𝒎𝒆)
+
+Different performance points will be
+calculated based on the ranking of the
+cost function. The lower cost, the higher
+points.
+
+NSYSUEE-PDSD
+
+56
+
+Thank You
+
+NSYSUEE-PDSD
+
+57
+
+
