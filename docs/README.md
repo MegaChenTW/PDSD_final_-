@@ -6,7 +6,8 @@
 ## 索引
 
 - [`Edge_Detection_Design_Spec.md`](Edge_Detection_Design_Spec.md) — 分工、系統架構、模組介面與時序協定
-- [`A_Design_Notes.md`](A_Design_Notes.md) — A：RGB→Gray / Sobel 的設計決策、驗證與合成待辦
+- [`A_Design_Notes.md`](A_Design_Notes.md) — A：RGB→Gray / Sobel 的設計決策、驗證與合成結果
+- [`A_Timing_Variants.md`](A_Timing_Variants.md) — A：5 ns 目標的 pipeline 變體與 latency
 - B、C 的設計紀錄建議命名為 `B_Design_Notes.md`、`C_Integration_Notes.md`
 
 ## 命名建議

@@ -180,6 +180,21 @@ final:    2415.40 + 2746.39 = 5161.79   (-8.07%)
 - 詳細 server 流程見 `~/PDSD_server/README.md` 與
   `~/PDSD_server/HW3_root/AGENTS.md`（本機檔案，不進 repo）。
 
+### 4.3 5 ns timing variants
+
+C 的 window generator 可以做到 3 ns 等級，因此 A 另外準備了 pipeline 版本：
+
+- `RTL/rgb_to_gray_pipe3.v` / `rgb_to_gray_pipe4.v`
+- `RTL/sobel_pipe2.v` / `sobel_pipe3.v` / `sobel_pipe4.v`
+
+檔名用 `_{approach}` 區分，module 名稱仍是 `rgb_to_gray` / `sobel`，
+可直接替換。所有版本都沒有用 direct RGB；RGB 仍是 reduced 形式。
+
+本機 latency-aware TB 已 PASS，且 1M random back-to-back 也 PASS。
+**server 5 ns 合成與 GLS 尚未完成**（SSH 目前不通）；恢復後要補
+area/arrival/slack，並確認 `_pipe4` 兩個模組都能 meet 5 ns。
+詳細設計與 latency 見 [`A_Timing_Variants.md`](A_Timing_Variants.md)。
+
 ## 5. 給 B 的合成備註（mean filter）
 
 A 沒有除法；但 B 的 mean filter 若直接寫 `sum / 9`，可能合成出大 divider。
@@ -202,6 +217,8 @@ A 僅提供合成建議，實際修改由 B 決定。
 - [x] 本機 1M random + RGB 16.7M exhaustive
 - [x] server 單獨合成，記錄 area/slack
 - [x] server SDF-annotated GLS，兩個模組 PASS
+- [x] 5 ns pipeline variants（pipe3/pipe4）RTL + TB，本機 PASS
+- [ ] 5 ns variants 的 server 合成與 GLS（SSH 恢復後補）
 - [ ] 與 C 的 top 整合，確認 latency/valid 對齊
 - [ ] pat1–pat4 + hidden patterns + 全系統 GLS
 - [ ] proposal / report 的 A 章節與 AI log
