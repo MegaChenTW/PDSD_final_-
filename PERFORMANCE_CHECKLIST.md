@@ -40,8 +40,8 @@ Maintainer: all members — update **your own rows** only.
 
 ### A 的註記
 
-- 兩個模組都是 **combinational、0-cycle latency**，`o_valid = i_valid`；
-  A 沒有加 pipeline。
+- base 版本是 **combinational、0-cycle latency**，`o_valid = i_valid`；
+  5 ns / 3 ns 的 pipeline variants 見下面「A — 5 ns / 3 ns re-synthesis」。
 - A 的面積是兩個模組的 module-level 合計，**不含** C 的 line buffer 與
   B 的 filter；不要拿 5161.79 當全系統面積。
 - RGB 目前用 `77(R+2G) - 4G + 29B` 的 reduced 形式；如果整合後 A 變成
