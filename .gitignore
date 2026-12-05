@@ -30,3 +30,6 @@ venv/
 .vscode/
 .idea/
 *.swp
+
+# ---- Local AI/agent instructions (machine/toolchain specific) ----
+/AGENTS.md

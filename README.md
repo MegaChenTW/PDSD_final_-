@@ -18,8 +18,9 @@ flowchart LR
 完整介面、位寬、時序協定與分工請看
 **[docs/Edge_Detection_Design_Spec.md](docs/Edge_Detection_Design_Spec.md)**。
 
-> 目前 repo 內容為 **dummy 骨架**：目錄、檔案、module port 已依規格建立，
-> 內部邏輯尚未實作。請在自己的 branch 上補完，不要直接改 `main`。
+> 目前進度：A 的 `rgb_to_gray` / `sobel` 已完成 combinational 實作與 unit TB；
+> B/C 仍為骨架。請在自己的 branch 上補完，不要直接改 `main`。
+> 文件規則：`Documentation/` 只放課堂講義與助教原始文件，團隊設計討論放 `docs/`。
 
 ---
 
@@ -52,9 +53,23 @@ PDSD_final_-/
 │   └── GLS/                      # Gate-level 模擬產物
 ├── pattern/                      # 官方測試資料（保持相對路徑）
 ├── AI_Log/                       # 每人的人機協作紀錄
-├── Documentation/                # 介面、時序、量測結果
-└── docs/                         # 規格書
+├── Documentation/                # 課堂講義、助教原始文件（唯讀參考）
+├── docs/                         # 團隊討論、設計決策、介面時序、量測
+└── README.md
 ```
+
+## 文件放置規則
+
+- **`Documentation/`**：只放課程與助教提供的講義、PDF、官方 RTL/TB/SYN 範本。
+  這是唯讀參考，不要把團隊自己的設計文件寫進來。
+- **`docs/`**：團隊討論、設計決策、模組介面、時序、量測與驗證紀錄都放這裡。
+  例如 `docs/A_Design_Notes.md`、`docs/B_Verification.md`。
+- **`README.md`**：給所有人看的入口、目錄說明與 Git 流程。
+- **`AI_Log/`**：Human–AI Collaboration Log，依 `AI_Log/<member>_<topic>.md` 命名。
+- **`AGENTS.md`**：本機 AI/agent 指令檔，依個人工具鏈調整，已列入 `.gitignore`，
+  不進版控；不要把它當成團隊共用文件。
+
+官方文件與團隊文件分開，避免之後更新課堂講義時覆蓋掉我們的設計紀錄。
 
 ## 分工
 
@@ -258,7 +273,7 @@ git push --force-with-lease
 - 動別人的模組前先在群組說，理想上由 owner 自己改。
 - 修改共用介面（port、位寬、valid 協定）要同步更新
   `docs/Edge_Detection_Design_Spec.md`，並通知 A/B/C 三方。
-- 每人把自己模組的實際 latency、valid 波形、驗證結果補到 `Documentation/`。
+- 每人把自己模組的實際 latency、valid 波形、驗證結果補到 `docs/`。
 - AI 協作紀錄放 `AI_Log/`，建議命名 `AI_Log/<member>_<topic>.md`。
 
 ## 9. 不要 commit 的東西
