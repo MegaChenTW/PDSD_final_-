@@ -50,6 +50,42 @@ Maintainer: all members — update **your own rows** only.
 - 合成環境：DC `S-2021.06-SP2`、tsmc13 `slow`、20 ns；10 ns 是對最終版本
   重跑確認 slack，不是正式繳交設定。
 
+### A — 5 ns / 3 ns re-synthesis
+
+20 ns 合成時 base 版本是 8.37 / 7.63 ns；把 constraint 直接改成 5 ns 或 3 ns
+後，DC 會改用更快的 cell，數字如下（DC `S-2021.06-SP2`, `slow.db`）：
+
+**RGB (`rgb_to_gray`)**
+
+| Variant | Area @5 ns | Arrival @5 | Slack @5 | Area @3 ns | Arrival @3 | Slack @3 | Unit TB | GLS |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| base reduced (combinational) | 3065.50 | 4.86 | +0.04 | 6436.54 | 2.97 | **−0.07** | PASS 20,010 + 16.7M exhaustive | 20 ns SDF PASS |
+| `_pipe3` | 5243.27 | 5.17 | +0.04 | 5800.02 | 3.20 | +0.01 | PASS 20,008 + 1M | TBD |
+| `_pipe4` | 5976.55 | 5.16 | +0.01 | 6826.94 | 3.22 | +0.00 | PASS 20,008 + 1M | 5 ns SDF PASS 20,008 |
+
+**Sobel (`sobel`)**
+
+| Variant | Area @5 ns | Arrival @5 | Slack @5 | Area @3 ns | Arrival @3 | Slack @3 | Unit TB | GLS |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| base (combinational) | 3893.84 | 4.90 | +0.00 | 6348.28 | 2.90 | +0.00 | PASS 50,017 | 20 ns SDF PASS |
+| `_pipe2` | 4818.92 | 5.20 | +0.02 | TBD | TBD | TBD | PASS 50,009 + 1M | TBD |
+| `_pipe3` | 5825.48 | 4.88 | +0.24 | 6667.39 | 3.23 | +0.00 | PASS 50,009 + 1M | TBD |
+| `_pipe4` | 6574.03 | 4.52 | +0.65 | 7079.86 | 3.15 | +0.01 | PASS 50,009 + 1M | 5 ns SDF PASS 50,009 |
+
+重點：
+
+- **5 ns 用 base combinational 最省面積**（RGB 3065 + Sobel 3894 = 6959），而且
+  兩者都 MET；pipeline 版本反而更大。這是因為 20 ns 合成時 DC 以面積優先，
+  5 ns constraint 會自動換成更快的 cell。
+- **3 ns 才需要 pipeline**：RGB base 已經 −0.07 ns，`_pipe3` 可用但 slack 只有
+  +0.01；`_pipe4` slack 0.00。Sobel `_pipe4` 是 3 ns 下比較安全的版本。
+- 3 ns 的 slack 幾乎是 0，這是 synthesis-only；實際 top 整合/布局後要留更多
+  margin，建議先用 3.3–3.5 ns 當討論起點。
+- `_pipe4` 的 GLS 是用 5 ns 合成出的 netlist/SDF，TB 用較慢的 clock 取樣；
+  兩個模組都 PASS，SDF annotation 0 Errors。
+- DC 的 required time 含 clock latency/uncertainty，所以 arrival 可能略大於
+  period；判斷是否 meet 請看 slack。
+
 ### C 的註記
 
 - V4.5 module-level synthesis: PDSD_server DC `S-2021.06-SP2`, `slow.db`, 20 ns. Results are recorded in the C handoff. The 10 ns result remains TBD.
@@ -105,3 +141,4 @@ SDF annotation 應顯示 `0 Errors`。
 |---|---|---|
 | 2026-12-05 | A | 新增 checklist；填入 `rgb_to_gray` / `sobel` 的 server PPA、TB、GLS |
 | 2026-12-05 | C | 補上 `window_generator` V4.5 的 20 ns server PPA、unit TB、SDF GLS 與 latency |
+| 2026-12-05 | A | 補上 A base 與 5 個 pipeline variant 的 5 ns / 3 ns re-synthesis、TB 與 `_pipe4` SDF GLS |
