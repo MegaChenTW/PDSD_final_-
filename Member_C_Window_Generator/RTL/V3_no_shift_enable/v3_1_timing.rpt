@@ -1,0 +1,54 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : window_generator
+Version: S-2021.06-SP2
+Date   : Sat Dec  5 13:32:24 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: slow   Library: slow
+Wire Load Model Mode: top
+
+  Startpoint: state_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: row_reg[0] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  state_reg[1]/CK (DFFRX1)                 0.00 #     0.00 r
+  state_reg[1]/Q (DFFRX1)                  0.57       0.57 f
+  U196/Y (NAND3X1)                         0.33       0.90 r
+  U236/Y (AO21X1)                          0.40       1.30 r
+  U204/Y (CLKINVX1)                        0.24       1.54 f
+  U239/Y (AND2X2)                          0.23       1.76 f
+  U203/Y (CLKBUFX3)                        0.55       2.31 f
+  U200/Y (NAND2X1)                         0.44       2.75 r
+  U198/Y (CLKINVX1)                        0.32       3.08 f
+  U202/Y (NAND2BX1)                        0.26       3.33 r
+  U201/Y (NOR2BX1)                         0.12       3.46 f
+  U241/Y (AO22X1)                          0.33       3.79 f
+  row_reg[0]/D (DFFRX1)                    0.00       3.79 f
+  data arrival time                                   3.79
+
+  clock clk (rise edge)                   20.00      20.00
+  clock network delay (ideal)              0.00      20.00
+  row_reg[0]/CK (DFFRX1)                   0.00      20.00 r
+  library setup time                      -0.21      19.79
+  data required time                                 19.79
+  -----------------------------------------------------------
+  data required time                                 19.79
+  data arrival time                                  -3.79
+  -----------------------------------------------------------
+  slack (MET)                                        16.00
+
+
+1

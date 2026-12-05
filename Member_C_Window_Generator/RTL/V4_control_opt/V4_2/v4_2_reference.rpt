@@ -1,0 +1,52 @@
+ 
+****************************************
+Report : reference
+Design : window_generator
+Version: S-2021.06-SP2
+Date   : Sat Dec  5 17:51:39 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X2             slow           6.789600       1      6.789600  
+AND4X1             slow          10.184400       3     30.553199  
+AO22X1             slow          10.184400      14    142.581594  
+AOI211X1           slow           8.487000       1      8.487000  
+CLKBUFX3           slow           6.789600       3     20.368800  
+CLKINVX1           slow           3.394800      12     40.737599  
+DFFQX1             slow          25.461000    2072  52755.192917  n
+DFFRX1             slow          32.250599      41   1322.274555  n
+DFFTRX1            slow          28.855801      64   1846.771240  n
+NAND2X1            slow           5.092200       1      5.092200  
+NAND3X1            slow           6.789600       5     33.947999  
+NAND4X1            slow           8.487000       4     33.948002  
+NOR2BX1            slow           6.789600       9     61.106399  
+NOR2X1             slow           5.092200       4     20.368799  
+NOR3X1             slow           6.789600       3     20.368800  
+NOR4X1             slow           8.487000       9     76.383004  
+OA21XL             slow           8.487000       1      8.487000  
+OAI2BB1X1          slow           8.487000       3     25.461001  
+OAI2BB2XL          slow          10.184400      22    224.056791  
+OAI21XL            slow           6.789600       1      6.789600  
+OAI22XL            slow           8.487000       1      8.487000  
+OAI211X1           slow           8.487000       1      8.487000  
+OAI221XL           slow          11.881800       1     11.881800  
+OR4X1              slow          10.184400       2     20.368799  
+window_generator_DW01_inc_0     108.633600       1    108.633600  h
+window_generator_DW01_inc_1     108.633600       1    108.633600  h
+window_generator_DW01_inc_2     127.305000       1    127.305000  h
+window_generator_DW01_inc_3     258.004801       1    258.004801  h
+-----------------------------------------------------------------------------
+Total 28 references                                 57341.567702
+1

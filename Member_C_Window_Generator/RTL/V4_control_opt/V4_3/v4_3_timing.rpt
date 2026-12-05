@@ -1,0 +1,53 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : window_generator
+Version: S-2021.06-SP2
+Date   : Sat Dec  5 18:03:41 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: slow   Library: slow
+Wire Load Model Mode: top
+
+  Startpoint: state_reg[0]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: row_reg[0] (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  state_reg[0]/CK (DFFRX1)                 0.00 #     0.00 r
+  state_reg[0]/Q (DFFRX1)                  0.49       0.49 r
+  U91/Y (NAND3X1)                          0.34       0.83 f
+  U98/Y (NAND2X1)                          0.22       1.05 r
+  U109/Y (NAND3BX1)                        0.10       1.15 f
+  U108/Y (NOR3BXL)                         0.20       1.36 r
+  U107/Y (AND4X1)                          0.26       1.61 r
+  U93/Y (OAI21XL)                          0.22       1.84 f
+  U96/Y (NOR2X1)                           0.24       2.08 r
+  U95/Y (CLKINVX1)                         0.15       2.23 f
+  U117/Y (AO22X1)                          0.26       2.49 f
+  row_reg[0]/D (DFFRX1)                    0.00       2.49 f
+  data arrival time                                   2.49
+
+  clock clk (rise edge)                   20.00      20.00
+  clock network delay (ideal)              0.00      20.00
+  row_reg[0]/CK (DFFRX1)                   0.00      20.00 r
+  library setup time                      -0.21      19.79
+  data required time                                 19.79
+  -----------------------------------------------------------
+  data required time                                 19.79
+  data arrival time                                  -2.49
+  -----------------------------------------------------------
+  slack (MET)                                        17.30
+
+
+1
