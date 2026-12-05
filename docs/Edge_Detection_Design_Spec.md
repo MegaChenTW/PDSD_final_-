@@ -2,6 +2,9 @@
 
 本文件統一三位組員的責任、開發目錄與 RTL 介面，作為平行開發及系統整合的共同依據。內部模組介面為團隊約定，官方 Top Module 與測試環境仍以助教提供的原始檔案為準。
 
+> 各模組的面積、timing、TB 與 GLS 進度請看
+> [Performance Checklist](../PERFORMANCE_CHECKLIST.md)。
+
 ## 1. 組員分工
 
 | Member | 負責項目 | 工作內容 |
