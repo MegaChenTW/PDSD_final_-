@@ -47,3 +47,25 @@ removed after the run.
 - The 0.00 slack of v7_5/v7_6 comes from latch time borrowing; do not read it
   as extra margin.
 - No GLS is done by this script.
+
+## Full-top 10 ns sweep
+
+`run_full_sweep.sh` runs the complete top with the current B RTL and a matrix of
+C window variants × A profiles:
+
+| A profile | rgb_to_gray | sobel |
+|---|---|---|
+| `base` | `rgb_to_gray.v` v1 | `sobel.v` v1 |
+| `pipe3` | `rgb_to_gray_v2.v` | `sobel_v3.v` |
+| `pipe4` | `rgb_to_gray_v3.v` | `sobel_v4.v` |
+| `mix` | `rgb_to_gray_v2.v` | `sobel_v4.v` |
+
+C variants: `v4_5`, `v7_5`, `v7_6`, `v8_8`.
+
+```sh
+./SYN/system_sweep/run_full_sweep.sh
+# or: CLK_NS=8 ./SYN/system_sweep/run_full_sweep.sh
+```
+
+Output: `SYN/system_sweep/full_sweep_10ns.csv`, plus per-run logs under
+`/tmp/opencode/full_sweep_report/`. This is synthesis-only; it does not run GLS.
