@@ -1,6 +1,0 @@
-version,change,clock_ns,total_cell_area,combinational_area,noncombinational_area,slack_ns,critical_path_ns,power,rtl_result,gls_result,unit_cycles,system_cost,notes
-V1_baseline,baseline,,,,,,,,,,,,
-V2_no_data_reset,remove data reset,,,,,,,,,,,,
-V3_no_shift_enable,remove delay enable,,,,,,,,,,,,
-V4_control_opt,control optimization,,,,,,,,,,,,
-V5_output_opt,output optimization,,,,,,,,,,,,
