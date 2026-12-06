@@ -33,8 +33,8 @@ Maintainer: all members — update **your own rows** only.
 | B | `median_filter` | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 | B | `golden_model.py` | N/A | TBD | N/A | N/A | N/A | N/A | N/A | TBD |
 | C | `window_generator` | ✅ V4.5 | PASS 11/11 (128×128) + 10/10 (parameterized) + 3/3 (dummy independence) | 56365.56 | 2.08 ns | +17.71 ns | TBD | PASS SDF 11/11 each (full library and used-cell models) + 3/3 (dummy independence) | 2026-12-05 / `feat/c cf2abb3` |
-| C | `edge_detection_engine` (top) | ✅ integrated | PASS 4/4 patterns | 128070.53 | 8.14 ns | +11.76 ns | +1.76 ns | PASS 4/4 @20 ns | 2026-12-07 / `448271a` |
-| C | full-chip synthesis | ✅ | — | 128070.53 | 8.14 ns | +11.76 ns | +1.76 ns | — | 2026-12-07 / `448271a` |
+| C | `edge_detection_engine` (top) | ✅ integrated | PASS 4/4 patterns | 128070.53 | 8.14 ns | +11.76 ns | +1.76 ns | PASS 4/4 @20 ns | 2026-12-07 / `4d9d951` |
+| C | full-chip synthesis | ✅ | — | 128070.53 | 8.14 ns | +11.76 ns | +1.76 ns | — | 2026-12-07 / `4d9d951` |
 | System | `pat1`–`pat4` RTL sim | ✅ | PASS 4/4 | — | — | — | — | — | 66584 cycles |
 | System | full-chip GLS | ✅ | PASS 4/4 | — | — | — | — | PASS @20 ns | 2026-12-07 |
 
