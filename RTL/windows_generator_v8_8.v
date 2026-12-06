@@ -1,9 +1,8 @@
-
 `timescale 1ns / 1ps
 
 //==================================================
 // Window Generator
-// Version: V4.4 - Simplified Window Ready and Coordinate Control
+// Version: v8_8 - 27 lanes with partial live taps
 //
 // Optimization history:
 // V1   : Baseline
@@ -14,6 +13,9 @@
 // V4.2 : Use center coordinates to detect the final window
 // V4.3 : Detect the last input from coordinates or the fill step
 // V4.4 : Decode readiness directly and simplify coordinate enables
+// V4.5 : Shift pixel_in directly during FLUSH
+// V5.1 : Register boundary flags and expose aligned delay-line taps
+// V6.1 : Replace long shift chains with two circular latch buffers
 //
 // Continuous input is required within a frame.
 //==================================================
@@ -34,17 +36,17 @@ module window_generator #(
 
     output reg o_valid,
 
-    output reg [DATA_WIDTH-1:0] w0,
-    output reg [DATA_WIDTH-1:0] w1,
-    output reg [DATA_WIDTH-1:0] w2,
+    output wire [DATA_WIDTH-1:0] w0,
+    output wire [DATA_WIDTH-1:0] w1,
+    output wire [DATA_WIDTH-1:0] w2,
 
-    output reg [DATA_WIDTH-1:0] w3,
-    output reg [DATA_WIDTH-1:0] w4,
-    output reg [DATA_WIDTH-1:0] w5,
+    output wire [DATA_WIDTH-1:0] w3,
+    output wire [DATA_WIDTH-1:0] w4,
+    output wire [DATA_WIDTH-1:0] w5,
 
-    output reg [DATA_WIDTH-1:0] w6,
-    output reg [DATA_WIDTH-1:0] w7,
-    output reg [DATA_WIDTH-1:0] w8
+    output wire [DATA_WIDTH-1:0] w6,
+    output wire [DATA_WIDTH-1:0] w7,
+    output wire [DATA_WIDTH-1:0] w8
 
 );
 
@@ -55,9 +57,6 @@ module window_generator #(
 
 localparam FRAME_SIZE =
     IMG_WIDTH * IMG_HEIGHT;
-
-localparam MAX_DELAY =
-    2 * IMG_WIDTH + 2;
 
 localparam CENTER_DELAY =
     IMG_WIDTH + 1;
@@ -131,8 +130,15 @@ reg [2:0] next_state;
 
 // Delay line storage
 
-reg [DATA_WIDTH-1:0]
-    delay_line [1:MAX_DELAY];
+wire [DATA_WIDTH-1:0] previous_line;
+wire [DATA_WIDTH-1:0] oldest_line;
+reg [DATA_WIDTH-1:0] recent [1:3];
+wire [DATA_WIDTH-1:0] previous [1:3], oldest [1:3];
+reg [DATA_WIDTH-1:0] previous_second, previous_third, oldest_second, oldest_third;
+assign previous[2] = previous_second;
+assign previous[3] = previous_third;
+assign oldest[2] = oldest_second;
+assign oldest[3] = oldest_third;
 
 wire [DATA_WIDTH-1:0] shift_data;
 
@@ -169,6 +175,9 @@ wire is_left;
 wire is_right;
 
 
+reg output_top, output_bottom, output_left, output_right;
+
+
 // Raw window pixels
 
 wire [DATA_WIDTH-1:0] raw_w0;
@@ -183,20 +192,6 @@ wire [DATA_WIDTH-1:0] raw_w6;
 wire [DATA_WIDTH-1:0] raw_w7;
 wire [DATA_WIDTH-1:0] raw_w8;
 
-
-// Zero-padded window pixels
-
-wire [DATA_WIDTH-1:0] padded_w0;
-wire [DATA_WIDTH-1:0] padded_w1;
-wire [DATA_WIDTH-1:0] padded_w2;
-
-wire [DATA_WIDTH-1:0] padded_w3;
-wire [DATA_WIDTH-1:0] padded_w4;
-wire [DATA_WIDTH-1:0] padded_w5;
-
-wire [DATA_WIDTH-1:0] padded_w6;
-wire [DATA_WIDTH-1:0] padded_w7;
-wire [DATA_WIDTH-1:0] padded_w8;
 
 integer i;
 
@@ -363,35 +358,114 @@ endgenerate
 // 7. Input Data Selection
 //==================================================
 
-// During flush, insert dummy zero pixels.
-
-assign shift_data =
-    flushing ?
-    {DATA_WIDTH{1'b0}} :
-    pixel_in;
+// Boundary masks suppress every out-of-frame sample in a valid window.
+assign shift_data = pixel_in;
 
 
 //==================================================
-// 8. Delay Line Storage
+// 8. Circular Line Buffers and Horizontal Taps
 //==================================================
-//
-// V2   : Remove data reset.
-// V3.1 : Remove shift enable.
-//
-// The delay line shifts every clock cycle.
-//
-//==================================================
+
+// Each line advances the input stream by IMG_WIDTH clock edges.
+// The horizontal taps capture the three samples following each delay.
+generate
+    if (IMG_WIDTH == 1) begin : gen_single_column
+        reg [DATA_WIDTH-1:0] line_one;
+        reg [DATA_WIDTH-1:0] line_two;
+
+        always @(posedge clk) begin
+            line_one <= shift_data;
+            line_two <= line_one;
+        end
+
+        assign previous_line = line_one;
+        assign oldest_line = line_two;
+        reg [DATA_WIDTH-1:0] middle_q, last_q;
+        always @(posedge clk) begin
+            middle_q <= previous_line;
+            last_q <= oldest_line;
+        end
+        assign previous[1] = middle_q;
+        assign oldest[1] = last_q;
+    end else begin : gen_interleaved
+        // A lane accepts a new pixel every LANES clocks. Adjacent stages
+        // open on successive reverse phases, hence LANES-1 cycles apart.
+        localparam LANES = (IMG_WIDTH < 26) ? IMG_WIDTH + 1 : 27;
+        localparam STRIDE = LANES - 1;
+        // A live tap is safe only if the selected slot stays closed
+        // throughout the cycle in which that tap drives its output.
+        localparam DIRECT_MID = IMG_WIDTH % STRIDE != 0;
+        localparam DIRECT_LAST = (2 * IMG_WIDTH) % STRIDE != 0;
+        localparam MID_AGE = IMG_WIDTH - 1 + DIRECT_MID;
+        localparam LAST_AGE = 2 * IMG_WIDTH - 1 + DIRECT_LAST;
+        localparam MID = MID_AGE / STRIDE;
+        localparam LAST = LAST_AGE / STRIDE;
+        if (DIRECT_MID) begin : gen_mid_direct
+            assign previous[1] = previous_line;
+        end else begin : gen_mid_register
+            reg [DATA_WIDTH-1:0] captured;
+            always @(posedge clk) captured <= previous_line;
+            assign previous[1] = captured;
+        end
+        if (DIRECT_LAST) begin : gen_last_direct
+            assign oldest[1] = oldest_line;
+        end else begin : gen_last_register
+            reg [DATA_WIDTH-1:0] captured;
+            always @(posedge clk) captured <= oldest_line;
+            assign oldest[1] = captured;
+        end
+        reg [clog2(LANES)-1:0] phase;
+        wire [LANES-1:0] middle_bits [0:DATA_WIDTH-1];
+        wire [LANES-1:0] last_bits [0:DATA_WIDTH-1];
+        genvar lane, stage, bit_number;
+
+        always @(posedge clk or posedge rst) begin
+            if (rst)
+                phase <= 0;
+            else if (phase == LANES - 1)
+                phase <= 0;
+            else
+                phase <= phase + 1'b1;
+        end
+
+        for (lane = 0; lane < LANES; lane = lane + 1) begin : gen_lane
+            wire [DATA_WIDTH-1:0] chain [0:LAST+1];
+            assign chain[0] = recent[1];
+            for (stage = 0; stage <= LAST; stage = stage + 1) begin : gen_stage
+                localparam OPEN_PHASE = (lane + LANES - stage % LANES) % LANES;
+                wire gate_open = !clk && phase == OPEN_PHASE;
+                reg [DATA_WIDTH-1:0] stored;
+                always @(*) begin
+                    if (gate_open)
+                        stored <= chain[stage];
+                end
+                assign chain[stage+1] = stored;
+            end
+            for (bit_number = 0; bit_number < DATA_WIDTH; bit_number = bit_number + 1) begin : gen_tap
+                assign middle_bits[bit_number][lane] =
+                    (phase == (lane + MID_AGE) % LANES) & chain[MID+1][bit_number];
+                assign last_bits[bit_number][lane] =
+                    (phase == (lane + LAST_AGE) % LANES) & chain[LAST+1][bit_number];
+            end
+        end
+        for (bit_number = 0; bit_number < DATA_WIDTH; bit_number = bit_number + 1) begin : gen_output
+            assign previous_line[bit_number] = |middle_bits[bit_number];
+            assign oldest_line[bit_number] = |last_bits[bit_number];
+        end
+    end
+endgenerate
 
 always @(posedge clk) begin
+    recent[1] <= shift_data;
+    previous_second <= previous[1];
+    previous_third <= previous_second;
+    oldest_second <= oldest[1];
+    oldest_third <= oldest_second;
 
-    delay_line[1] <= shift_data;
-
-    for (i = 2; i <= MAX_DELAY; i = i + 1)
-
-        delay_line[i] <= delay_line[i-1];
-
+    for (i = 2; i <= 3; i = i + 1) begin
+        recent[i] <= recent[i-1];
+    end
 end
-
 
 //==================================================
 // 9. Saturating Step Counter
@@ -454,7 +528,7 @@ end
 // 11. Raw Window Tap Selection
 //==================================================
 //
-// D0 represents the current shift_data.
+// The three tap groups use delays of zero, one, and two raster rows.
 //
 // Window layout:
 //
@@ -465,33 +539,33 @@ end
 //==================================================
 
 assign raw_w0 =
-    delay_line[2*IMG_WIDTH + 2];
+    oldest[3];
 
 assign raw_w1 =
-    delay_line[2*IMG_WIDTH + 1];
+    oldest[2];
 
 assign raw_w2 =
-    delay_line[2*IMG_WIDTH];
+    oldest[1];
 
 
 assign raw_w3 =
-    delay_line[IMG_WIDTH + 2];
+    previous[3];
 
 assign raw_w4 =
-    delay_line[IMG_WIDTH + 1];
+    previous[2];
 
 assign raw_w5 =
-    delay_line[IMG_WIDTH];
+    previous[1];
 
 
 assign raw_w6 =
-    delay_line[2];
+    recent[3];
 
 assign raw_w7 =
-    delay_line[1];
+    recent[2];
 
 assign raw_w8 =
-    shift_data;
+    recent[1];
 
 
 //==================================================
@@ -515,84 +589,31 @@ assign last_window =
 
 
 //==================================================
-// 13. Zero Padding
-//==================================================
-
-// Top row
-
-assign padded_w0 =
-    (is_top || is_left) ?
-    {DATA_WIDTH{1'b0}} : raw_w0;
-
-assign padded_w1 =
-    is_top ?
-    {DATA_WIDTH{1'b0}} : raw_w1;
-
-assign padded_w2 =
-    (is_top || is_right) ?
-    {DATA_WIDTH{1'b0}} : raw_w2;
-
-
-// Middle row
-
-assign padded_w3 =
-    is_left ?
-    {DATA_WIDTH{1'b0}} : raw_w3;
-
-assign padded_w4 =
-    raw_w4;
-
-assign padded_w5 =
-    is_right ?
-    {DATA_WIDTH{1'b0}} : raw_w5;
-
-
-// Bottom row
-
-assign padded_w6 =
-    (is_bottom || is_left) ?
-    {DATA_WIDTH{1'b0}} : raw_w6;
-
-assign padded_w7 =
-    is_bottom ?
-    {DATA_WIDTH{1'b0}} : raw_w7;
-
-assign padded_w8 =
-    (is_bottom || is_right) ?
-    {DATA_WIDTH{1'b0}} : raw_w8;
-
-
-//==================================================
-// 14. Output Data Registers
+// 13. Output Boundary Flags and Zero Padding
 //==================================================
 //
-// V2   : Remove output data reset.
-// V3.2 : Remove output register enable.
-//
-// Invalid output data is ignored by downstream
-// modules when o_valid is low.
-//
-//==================================================
+// The shift and boundary flags capture on the same edge as o_valid.
+// When o_valid is low, downstream modules ignore the output data.
 
 always @(posedge clk) begin
-
-    w0 <= padded_w0;
-    w1 <= padded_w1;
-    w2 <= padded_w2;
-
-    w3 <= padded_w3;
-    w4 <= padded_w4;
-    w5 <= padded_w5;
-
-    w6 <= padded_w6;
-    w7 <= padded_w7;
-    w8 <= padded_w8;
-
+    output_top    <= is_top;
+    output_bottom <= is_bottom;
+    output_left   <= is_left;
+    output_right  <= is_right;
 end
 
+assign w0 = (output_top || output_left)     ? {DATA_WIDTH{1'b0}} : raw_w0;
+assign w1 = output_top                     ? {DATA_WIDTH{1'b0}} : raw_w1;
+assign w2 = (output_top || output_right)    ? {DATA_WIDTH{1'b0}} : raw_w2;
+assign w3 = output_left                    ? {DATA_WIDTH{1'b0}} : raw_w3;
+assign w4 = raw_w4;
+assign w5 = output_right                   ? {DATA_WIDTH{1'b0}} : raw_w5;
+assign w6 = (output_bottom || output_left)  ? {DATA_WIDTH{1'b0}} : raw_w6;
+assign w7 = output_bottom                  ? {DATA_WIDTH{1'b0}} : raw_w7;
+assign w8 = (output_bottom || output_right) ? {DATA_WIDTH{1'b0}} : raw_w8;
 
 //==================================================
-// 15. Output Valid Register
+// 14. Output Valid Register
 //==================================================
 
 always @(posedge clk or posedge rst) begin
