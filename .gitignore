@@ -30,3 +30,6 @@ venv/
 .vscode/
 .idea/
 *.swp
+
+# System synthesis sweep generated reports
+SYN/system_sweep/report/
