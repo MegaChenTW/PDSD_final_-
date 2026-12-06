@@ -142,3 +142,4 @@ SDF annotation 應顯示 `0 Errors`。
 | 2026-12-05 | A | 新增 checklist；填入 `rgb_to_gray` / `sobel` 的 server PPA、TB、GLS |
 | 2026-12-05 | C | 補上 `window_generator` V4.5 的 20 ns server PPA、unit TB、SDF GLS 與 latency |
 | 2026-12-05 | A | 補上 A base 與 5 個 pipeline variant 的 5 ns / 3 ns re-synthesis、TB 與 v4 SDF GLS |
+| 2026-12-06 | A | 確認最終選定 v1（`rgb_to_gray.v` / `sobel.v`），pipeline 版本僅為備案 |

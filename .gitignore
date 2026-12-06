@@ -36,3 +36,6 @@ venv/
 
 # System synthesis sweep generated reports
 SYN/system_sweep/report/
+
+# Private local reports and scratch material
+/private/

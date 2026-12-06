@@ -4,6 +4,9 @@ Owner: Member A
 Spec: [`Edge_Detection_Design_Spec.md`](Edge_Detection_Design_Spec.md) §4.3、§4.8
 Last update: 2026-12-06
 
+> **最終選定（2026-12-06）：** A 使用 v1 `rgb_to_gray.v` + `sobel.v`。
+> v2/v3/v4 只保留為 3 ns 或更 aggressive clock 的備案，不是預設版本。
+
 ## 命名規則
 
 - 選定版本（drop-in）維持 `<module>.v`，檔案開頭標 `Version: v1`。
