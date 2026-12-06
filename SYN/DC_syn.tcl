@@ -10,11 +10,6 @@ set RTL_DIR [file normalize $SYN_DIR/../RTL]
 file mkdir $SYN_DIR/report
 file mkdir $SYN_DIR/output
 
-read_verilog $RTL_DIR/rgb_to_gray.v
-read_verilog $RTL_DIR/window_generator.v
-read_verilog $RTL_DIR/mean_filter.v
-read_verilog $RTL_DIR/median_filter.v
-read_verilog $RTL_DIR/sobel.v
 read_verilog $RTL_DIR/edge_detection_engine.v
 
 current_design edge_detection_engine

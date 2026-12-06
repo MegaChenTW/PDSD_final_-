@@ -17,7 +17,8 @@
 
 ## 整合內容
 
-`RTL/edge_detection_engine.v` 已從 skeleton 補成實際 top：
+`RTL/edge_detection_engine.v` 已從 skeleton 補成實際 top，並 include 子模組，
+所以官方 `ncverilog tb.v +access+r` 可以直接跑：
 
 ```text
 rgb_to_gray v1
@@ -114,9 +115,8 @@ CLK_PERIOD 20.0 ns
 在 `SIM/` 目錄：
 
 ```sh
-# RTL
-ncverilog tb.v ../RTL/rgb_to_gray.v ../RTL/window_generator.v \
-  ../RTL/mean_filter.v ../RTL/median_filter.v ../RTL/sobel.v +access+r
+# RTL（top 檔已 include 子模組）
+ncverilog tb.v +access+r
 
 # GLS（20 ns）
 ncverilog tb.v +access+r +define+GLS

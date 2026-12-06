@@ -13,6 +13,12 @@
 // Official port order/names are kept unchanged.
 // ============================================================================
 `timescale 1ns / 1ps
+`include "../RTL/rgb_to_gray.v"
+`include "../RTL/window_generator.v"
+`include "../RTL/mean_filter.v"
+`include "../RTL/median_filter.v"
+`include "../RTL/sobel.v"
+
 
 module edge_detection_engine (
     input  wire        clk,
