@@ -1,5 +1,8 @@
 // ============================================================================
 // Module : sobel
+// Version: v1
+// Approach: combinational shared S/D; 9-bit differences; two comparators.
+// Selected: yes (smallest area; 2746 @10 ns, 7.63 ns).
 // Owner  : Member A
 // Spec   : docs/Edge_Detection_Design_Spec.md §4.8
 //

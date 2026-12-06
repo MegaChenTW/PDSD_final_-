@@ -1,5 +1,8 @@
 // ============================================================================
-// Module : sobel_pipe2  (file-level variant; module name stays sobel)
+// Module : sobel_v2  (file-level variant; module name stays sobel)
+// Version: v2
+// Approach: 2-stage pipeline (S1 differences, S2 sums/threshold).
+// Not selected: larger area than v1; kept as a timing option.
 // Owner  : Member A
 // Spec   : docs/Edge_Detection_Design_Spec.md §4.8
 //

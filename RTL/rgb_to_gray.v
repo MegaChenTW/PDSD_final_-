@@ -1,5 +1,8 @@
 // ============================================================================
 // Module : rgb_to_gray
+// Version: v1
+// Approach: combinational reduced 77*(R+2G)-4G+29B; 0-cycle latency.
+// Selected: yes (smallest area; 2415 @10 ns, 8.37 ns).
 // Owner  : Member A
 // Spec   : docs/Edge_Detection_Design_Spec.md §4.3
 //

@@ -4,7 +4,7 @@
 //
 // Drives one valid 3x3 window per cycle and compares {edge_x,edge_y} against a
 // FIFO of expected values. The FIFO absorbs any fixed pipeline latency, so the
-// same TB works for sobel_pipe2/sobel_pipe3 (and the combinational base).
+// same TB works for sobel_v2/v3/v4 (and the v1 combinational base).
 // ============================================================================
 `timescale 1ns / 1ps
 

@@ -184,19 +184,20 @@ final:    2415.40 + 2746.39 = 5161.79   (-8.07%)
 
 C 的 window generator 可以做到 3 ns 等級，因此 A 另外準備了 pipeline 版本：
 
-- `RTL/rgb_to_gray_pipe3.v` / `rgb_to_gray_pipe4.v`
-- `RTL/sobel_pipe2.v` / `sobel_pipe3.v` / `sobel_pipe4.v`
+- `RTL/rgb_to_gray_v2.v` / `rgb_to_gray_v3.v`
+- `RTL/sobel_v2.v` / `sobel_v3.v` / `sobel_v4.v`
 
-檔名用 `_{approach}` 區分，module 名稱仍是 `rgb_to_gray` / `sobel`，
-可直接替換。所有版本都沒有用 direct RGB；RGB 仍是 reduced 形式。
+檔名用 `<module>_v<number>.v`，module 名稱仍是 `rgb_to_gray` / `sobel`，
+可直接替換；v1 是選定版本。所有版本都沒有用 direct RGB。
 
 server 5 ns / 3 ns 重合成結果：
 
 - **5 ns**：base combinational 就能 meet（RGB 4.86 ns / 3065 area，
   Sobel 4.90 ns / 3894 area），而且比 pipeline 小。pipeline 版本也都 MET。
-- **3 ns**：RGB base fail（−0.07 ns）；`_pipe3` 與 `_pipe4` 都約 0 slack，
-  `_pipe3` 面積較小。Sobel `_pipe4` slack 最大（+0.01），`_pipe3` 也可以。
-- `_pipe4` 的 5 ns netlist + SDF 已經用 `ncverilog` + `tsmc13.v` GLS PASS，
+- **3 ns**：RGB v1 fail（−0.07 ns）；v2 與 v3 都約 0 slack，v2 面積較小。
+  Sobel v4 slack 最大（+0.01），v3 也可以。
+- `rgb_to_gray_v3` / `sobel_v4` 的 5 ns netlist + SDF 已經用 `ncverilog` +
+  `tsmc13.v` GLS PASS，
   annotation 0 Errors。
 
 完整 table、latency 與 GLS 見 [`A_Timing_Variants.md`](A_Timing_Variants.md)。
@@ -223,8 +224,8 @@ A 僅提供合成建議，實際修改由 B 決定。
 - [x] 本機 1M random + RGB 16.7M exhaustive
 - [x] server 單獨合成，記錄 area/slack
 - [x] server SDF-annotated GLS，兩個模組 PASS
-- [x] 5 ns pipeline variants（pipe3/pipe4）RTL + TB，本機 PASS
-- [x] 5 ns / 3 ns re-synthesis，`_pipe4` SDF GLS PASS
+- [x] 5 ns pipeline variants（v2/v3/v4）RTL + TB，本機 PASS
+- [x] 5 ns / 3 ns re-synthesis，`rgb_to_gray_v3` / `sobel_v4` SDF GLS PASS
 - [ ] 與 C 的 top 整合，確認 latency/valid 對齊
 - [ ] pat1–pat4 + hidden patterns + 全系統 GLS
 - [ ] proposal / report 的 A 章節與 AI log

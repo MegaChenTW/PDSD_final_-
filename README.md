@@ -71,11 +71,19 @@ PDSD_final_-/
 
 官方文件與團隊文件分開，避免之後更新課堂講義時覆蓋掉我們的設計紀錄。
 
+## RTL 命名規則
+
+- 選定版本：`<module>.v`（檔案開頭標 `Version: v1` 或該模組版本，如 C `v4.5`）
+- 其他版本：`<module>_v<number>.v`，例如 `rgb_to_gray_v2.v`、`sobel_v4.v`
+- 檔名必須和 module name 一致；不要用 `windows_generator`、`_pipe3` 這類字串。
+- 每個檔案開頭都要寫 `Version`、`Approach`、`Selected`、`Latency`。
+- 完整規範見 [`docs/RTL_Naming_Convention.md`](docs/RTL_Naming_Convention.md)。
+
 ## 分工
 
 | Member | 模組 | 主要檔案 |
 |---|---|---|
-| A | RGB to Gray、Sobel + Threshold | `RTL/rgb_to_gray.v`、`RTL/sobel.v`、對應 `Unit_Test/` |
+| A | RGB to Gray、Sobel + Threshold | `RTL/rgb_to_gray.v`、`RTL/sobel.v` 與 `*_v*.v`、對應 `Unit_Test/` |
 | B | Mean、Median、Golden Model、System Verification | `RTL/mean_filter.v`、`RTL/median_filter.v`、`Reference_Model/golden_model.py` |
 | C | Window Generator、Control、Top、Synthesis、GLS | `RTL/window_generator.v`、`RTL/edge_detection_engine.v`、`SYN/` |
 

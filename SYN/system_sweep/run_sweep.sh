@@ -95,8 +95,8 @@ PY
 }
 
 run_one v4_5 "$ROOT/RTL/window_generator.v"
-run_one v7_5 "$ROOT/RTL/windows_generator_v7_5.v"
-run_one v7_6 "$ROOT/RTL/windows_generator_v7_6.v"
-run_one v8_8 "$ROOT/RTL/windows_generator_v8_8.v"
+run_one v7_5 "$ROOT/RTL/window_generator_v7_5.v"
+run_one v7_6 "$ROOT/RTL/window_generator_v7_6.v"
+run_one v8_8 "$ROOT/RTL/window_generator_v8_8.v"
 echo "CSV: $CSV"
 cat "$CSV"

@@ -4,11 +4,11 @@
 //
 // Drives one valid pixel per cycle and compares the DUT output against a FIFO
 // of expected values. The FIFO automatically absorbs any fixed pipeline
-// latency, so the same TB works for pipe3/pipe4 (and the combinational base).
+// latency, so the same TB works for v2/v3 (and the v1 combinational base).
 //
 // Compile with one variant file, e.g.:
 //   iverilog -g2012 -o /tmp/tb.vvp Unit_Test/tb_rgb_to_gray_pipe.v \
-//       RTL/rgb_to_gray_pipe3.v
+//       RTL/rgb_to_gray_v2.v
 // ============================================================================
 `timescale 1ns / 1ps
 

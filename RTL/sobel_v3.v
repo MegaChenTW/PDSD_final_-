@@ -1,15 +1,15 @@
 // ============================================================================
-// Module : sobel_pipe4  (file-level variant; module name stays sobel)
+// Module : sobel_v3  (file-level variant; module name stays sobel)
+// Version: v3
+// Approach: 3-stage pipeline (differences, first sums, final/threshold).
+// Not selected: larger area than v1; kept as a timing option.
 // Owner  : Member A
 // Spec   : docs/Edge_Detection_Design_Spec.md §4.8
 //
-// 4-stage pipeline for an aggressive clock target:
+// 3-stage pipeline for an aggressive clock target:
 //   S1: 9-bit signed differences S, D, A, B
 //   S2: S+D, S-D, 2A, 2B (10-bit)
-//   S3: final Gx/Gy (11-bit)
-//   S4: threshold and edge output
-//
-// Separating the threshold from the final adder keeps every stage short.
+//   S3: final Gx/Gy, threshold, output
 // ============================================================================
 `timescale 1ns / 1ps
 
@@ -25,7 +25,7 @@ module sobel (
     output reg  [7:0] edge_y
 );
 
-    // Stage 1: differences.
+    // Stage 1: differences (range -255..255).
     reg signed [8:0] s9_q, d9_q, a9_q, b9_q;
     reg              v1;
 
@@ -45,7 +45,7 @@ module sobel (
         end
     end
 
-    // Stage 2: first-stage sums.
+    // Stage 2: first-stage sums, range -510..510.
     reg signed [9:0] sd_sum_q, sd_diff_q, a2_q, b2_q;
     reg              v2;
 
@@ -67,30 +67,17 @@ module sobel (
         end
     end
 
-    // Stage 3: final Gx/Gy.
+    // Stage 3: final Gx/Gy and threshold.
     wire signed [10:0] sd_sum11  = $signed({{1{sd_sum_q[9]}}, sd_sum_q});
     wire signed [10:0] sd_diff11 = $signed({{1{sd_diff_q[9]}}, sd_diff_q});
     wire signed [10:0] a2_11     = $signed({{1{a2_q[9]}}, a2_q});
     wire signed [10:0] b2_11     = $signed({{1{b2_q[9]}}, b2_q});
 
-    reg signed [10:0] gx_q, gy_q;
-    reg               v3;
+    wire signed [10:0] gx = sd_sum11 + a2_11;
+    wire signed [10:0] gy = sd_diff11 + b2_11;
 
-    always @(posedge clk or posedge rst) begin
-        if (rst) begin
-            gx_q <= 11'sd0;
-            gy_q <= 11'sd0;
-            v3   <= 1'b0;
-        end else begin
-            gx_q <= sd_sum11 +  a2_11;
-            gy_q <= sd_diff11 + b2_11;
-            v3   <= v2;
-        end
-    end
-
-    // Stage 4: threshold and output.
-    wire gx_edge = (gx_q > 11'sd128) || (gx_q < -11'sd128);
-    wire gy_edge = (gy_q > 11'sd128) || (gy_q < -11'sd128);
+    wire gx_edge = (gx > 11'sd128) || (gx < -11'sd128);
+    wire gy_edge = (gy > 11'sd128) || (gy < -11'sd128);
 
     always @(posedge clk or posedge rst) begin
         if (rst) begin
@@ -100,7 +87,7 @@ module sobel (
         end else begin
             edge_x  <= gx_edge ? 8'hFF : 8'h00;
             edge_y  <= gy_edge ? 8'hFF : 8'h00;
-            o_valid <= v3;
+            o_valid <= v2;
         end
     end
 

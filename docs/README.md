@@ -7,7 +7,9 @@
 
 - [`Edge_Detection_Design_Spec.md`](Edge_Detection_Design_Spec.md) — 分工、系統架構、模組介面與時序協定
 - [`A_Design_Notes.md`](A_Design_Notes.md) — A：RGB→Gray / Sobel 的設計決策、驗證與合成結果
-- [`A_Timing_Variants.md`](A_Timing_Variants.md) — A：5 ns 目標的 pipeline 變體與 latency
+- [`A_Timing_Variants.md`](A_Timing_Variants.md) — A：版本命名、5 ns/3 ns 變體與 latency
+- [`RTL_Naming_Convention.md`](RTL_Naming_Convention.md) — RTL 檔名、版本與檔頭註解規範
+- [`System_Synthesis_Report_2026-12-06_1612.md`](System_Synthesis_Report_2026-12-06_1612.md) — 10 ns 系統合成與 window 版本比較
 - B、C 的設計紀錄建議命名為 `B_Design_Notes.md`、`C_Integration_Notes.md`
 
 ## 命名建議

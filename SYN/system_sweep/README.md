@@ -24,9 +24,9 @@ The first exploratory report used a 1-cycle pipeline estimate for B; point
 The script runs:
 
 - `v4_5`: `RTL/window_generator.v`
-- `v7_5`: `RTL/windows_generator_v7_5.v`
-- `v7_6`: `RTL/windows_generator_v7_6.v`
-- `v8_8`: `RTL/windows_generator_v8_8.v`
+- `v7_5`: `RTL/window_generator_v7_5.v`
+- `v7_6`: `RTL/window_generator_v7_6.v`
+- `v8_8`: `RTL/window_generator_v8_8.v`
 
 Each run copies `SYN/system_sweep/total_top.v` as the top, the selected window
 file as `window_generator.v`, and uses the official DC setup + SDC with the
