@@ -1,0 +1,51 @@
+name: CI
+
+# 每個 PR 都要過的兩道關卡：規範檢查 + unit testbench。
+# 目的不是取代 DC/GLS，而是讓「沒讀 AGENTS.md 的 agent」在 CI 上紅一次。
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conventions:
+    name: Convention gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch base branch
+        run: git fetch --no-tags origin "${{ github.base_ref || 'main' }}:refs/remotes/origin/${{ github.base_ref || 'main' }}"
+
+      - name: Check conventions
+        run: ./scripts/check_conventions.sh --base "origin/${{ github.base_ref || 'main' }}"
+
+  unit-tests:
+    name: Unit testbenches (iverilog)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install iverilog
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq iverilog
+
+      - name: Run unit tests
+        run: ./scripts/run_unit_tests.sh
+
+      - name: Top-level single-file include flow
+        run: |
+          work=$(mktemp -d)
+          mkdir -p "$work/SIM"
+          ln -s "$PWD/RTL" "$work/RTL"
+          printf '%s\n' '`include "../RTL/edge_detection_engine.v"' > "$work/SIM/top.v"
+          cd "$work/SIM"
+          iverilog -g2012 -o top.vvp top.v
+          echo "single-file include flow OK"

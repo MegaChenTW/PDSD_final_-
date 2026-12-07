@@ -1,0 +1,34 @@
+# CODEOWNERS
+#
+# 只在 main 開啟「Require review from Code Owners」時才有強制力；
+# 現在 main 沒有 branch protection，這份檔案是審查提示。
+# 權限設定步驟見 docs/Agent_Conventions.md。
+
+*                       @MegaChenTW
+
+# A
+/RTL/rgb_to_gray*.v     @MegaChenTW
+/RTL/sobel*.v           @MegaChenTW
+/Unit_Test/tb_rgb_to_gray*.v @MegaChenTW
+/Unit_Test/tb_sobel*.v  @MegaChenTW
+
+# B
+/RTL/mean_filter.v      @kaoyu142
+/RTL/median_filter.v    @kaoyu142
+/Reference_Model/       @kaoyu142
+/Unit_Test/tb_mean_filter.v   @kaoyu142
+/Unit_Test/tb_median_filter.v @kaoyu142
+
+# C
+/RTL/window_generator*.v @cweicheng817-lab
+/RTL/edge_detection_engine.v @cweicheng817-lab
+/SYN/                   @cweicheng817-lab
+/Unit_Test/tb_window_generator*.v @cweicheng817-lab
+
+# 共用檔：任何改動都要 owner 看過
+/README.md              @MegaChenTW
+/AGENTS.md              @MegaChenTW
+/.gitignore             @MegaChenTW
+/.github/               @MegaChenTW
+/scripts/               @MegaChenTW
+/docs/                  @MegaChenTW @kaoyu142 @cweicheng817-lab

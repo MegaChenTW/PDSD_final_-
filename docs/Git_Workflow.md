@@ -143,11 +143,15 @@ git push -u origin feat/a
 ```bash
 git status                 # 確認改了什麼
 git add RTL/rgb_to_gray.v Unit_Test/tb_rgb_to_gray.v
+./scripts/run_unit_tests.sh        # 五個 unit TB 全 PASS
+./scripts/check_conventions.sh     # 0 error 才 push
 git commit -m "feat(rgb2gray): implement 77/150/29 pipeline"
 git push
 ```
 
 只 add 自己負責的檔案，不要用 `git add -A` 把別人的半成品或模擬產物一起 commit。
+這兩個腳本 CI 也會跑，本機先跑只是省一輪往返；規則與失敗原因見
+[`Agent_Conventions.md`](Agent_Conventions.md)。
 
 Commit message 建議格式：
 

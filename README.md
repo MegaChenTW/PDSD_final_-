@@ -52,6 +52,9 @@ PDSD_final_-/
 │   ├── RTL_SIM/                  # RTL 模擬產物
 │   └── GLS/                      # Gate-level 模擬產物
 ├── pattern/                      # 官方測試資料（保持相對路徑）
+├── scripts/                      # check_conventions.sh、run_unit_tests.sh
+├── .github/                      # CI、PR 模板、CODEOWNERS
+├── AGENTS.md                     # 團隊與所有 agent 共用的工作規則（進版控）
 ├── AI_Log/                       # 每人的人機協作紀錄
 ├── Documentation/                # 課堂講義、助教原始文件（唯讀參考）
 ├── docs/                         # 團隊討論、設計決策、介面時序、量測
@@ -67,8 +70,9 @@ PDSD_final_-/
 - **`README.md`**：給所有人看的入口與目錄說明；Git 流程獨立放在
   [`docs/Git_Workflow.md`](docs/Git_Workflow.md)。
 - **`AI_Log/`**：Human–AI Collaboration Log，依 `AI_Log/<member>_<topic>.md` 命名。
-- **`AGENTS.md`**：本機 AI/agent 指令檔，依個人工具鏈調整，已列入 `.gitignore`，
-  不進版控；不要把它當成團隊共用文件。
+- **`AGENTS.md`**：團隊與所有 agent 共用的工作規則，**進版控**。Codex、OpenCode、
+  Claude Code 都會讀 root 的 `AGENTS.md`，所以規則寫在這裡才約束得到別人的 agent。
+  只屬於你機器或工具鏈的筆記放 `AGENTS.local.md`（已列入 `.gitignore`）。
 
 官方文件與團隊文件分開，避免之後更新課堂講義時覆蓋掉我們的設計紀錄。
 
