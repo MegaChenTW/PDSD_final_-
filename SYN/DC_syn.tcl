@@ -1,37 +1,28 @@
 # ============================================================================
-# Design Compiler synthesis script (skeleton)
-# Owner : Member C
-# Usage : dc_shell -f SYN/DC_syn.tcl
+# Design Compiler synthesis script for the integrated edge detection engine.
+# Run from the SYN directory:
+#   dc_shell -f DC_syn.tcl
+# The clock period is set in constraint.sdc.
 # ============================================================================
+set SYN_DIR [file dirname [file normalize [info script]]]
+set RTL_DIR [file normalize $SYN_DIR/../RTL]
 
-set TOP      edge_detection_engine
-set RTL_DIR  ./RTL
-set REPORT_DIR ./SYN/report
-set OUTPUT_DIR ./SYN/output
+file mkdir $SYN_DIR/report
+file mkdir $SYN_DIR/output
 
-set search_path [list . $RTL_DIR]
+read_verilog $RTL_DIR/edge_detection_engine.v
 
-# TODO(Member C): point these at the libraries provided by the course.
-# set target_library  "..."
-# set link_library    "* $target_library"
+current_design edge_detection_engine
+link
+source -echo -verbose $SYN_DIR/constraint.sdc
 
-# TODO(Member C): list every RTL file explicitly, or use analyze -f verilog.
-# analyze -format verilog [list \
-#     $RTL_DIR/rgb_to_gray.v \
-#     $RTL_DIR/window_generator.v \
-#     $RTL_DIR/mean_filter.v \
-#     $RTL_DIR/median_filter.v \
-#     $RTL_DIR/sobel.v \
-#     $RTL_DIR/edge_detection_engine.v \
-# ]
-# elaborate $TOP
-# link
+set_fix_multiple_port_nets -all -buffer_constants [get_designs *]
+compile -map_effort high -area_effort high
+compile -map_effort high -area_effort high -inc
 
-source ./SYN/constraint.sdc
-
-# TODO(Member C): compile, then write reports and netlist.
-# compile_ultra
-# report_area   > $REPORT_DIR/area.rpt
-# report_timing > $REPORT_DIR/timing.rpt
-# write -format verilog -hierarchy -output $OUTPUT_DIR/${TOP}_syn.v
-# write_sdf $OUTPUT_DIR/${TOP}_syn.sdf
+report_area   > $SYN_DIR/report/area.log
+report_timing > $SYN_DIR/report/timing.log
+report_qor    > $SYN_DIR/report/qor.log
+write_sdf $SYN_DIR/output/edge_detection_engine_syn.sdf
+write -format verilog -hierarchy -output $SYN_DIR/output/edge_detection_engine_syn.v
+exit

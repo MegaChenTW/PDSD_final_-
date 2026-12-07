@@ -1,16 +1,36 @@
-// Official integration: RGB/Sobel v1, B filter v1, and both WG instances v7.5.
+// ============================================================================
+// Module : edge_detection_engine
+// Owner  : integration (C top, A/B selected RTL)
+// Spec   : docs/Edge_Detection_Design_Spec.md §4.2, §4.7
+//
+// Integrated pipeline:
+//   rgb_to_gray v1
+//     -> window_generator (instance 1)
+//     -> mean_filter / median_filter (mode MUX, data + valid together)
+//     -> window_generator (instance 2)
+//     -> sobel v1
+//
+// Official port order/names are kept unchanged.
+// ============================================================================
 `timescale 1ns / 1ps
+`include "../RTL/rgb_to_gray.v"
+`include "../RTL/window_generator.v"
+`include "../RTL/mean_filter.v"
+`include "../RTL/median_filter.v"
+`include "../RTL/sobel.v"
+
 
 module edge_detection_engine (
     input  wire        clk,
     input  wire        rst,
     input  wire        i_valid,
     input  wire [23:0] rgb_in,
-    input  wire        mode,
+    input  wire        mode,       // 0: mean, 1: median
     output wire [7:0]  edge_x,
     output wire [7:0]  edge_y,
     output wire        o_valid
 );
+
     wire        gray_valid, w1_valid;
     wire        mean_valid, median_valid, filt_valid;
     wire        w2_valid, sob_valid;

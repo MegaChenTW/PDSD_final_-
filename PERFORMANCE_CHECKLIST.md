@@ -33,10 +33,10 @@ Maintainer: all members — update **your own rows** only.
 | B | `median_filter` | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 | B | `golden_model.py` | N/A | TBD | N/A | N/A | N/A | N/A | N/A | TBD |
 | C | `window_generator` | ✅ V4.5 | PASS 11/11 (128×128) + 10/10 (parameterized) + 3/3 (dummy independence) | 56365.56 | 2.08 ns | +17.71 ns | TBD | PASS SDF 11/11 each (full library and used-cell models) + 3/3 (dummy independence) | 2026-12-05 / `feat/c cf2abb3` |
-| C | `edge_detection_engine` (top) | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
-| C | full-chip synthesis | TBD | — | TBD | TBD | TBD | TBD | TBD | TBD |
-| System | `pat1`–`pat4` RTL sim | TBD | TBD | — | — | — | — | — | TBD |
-| System | full-chip GLS | TBD | TBD | — | — | — | — | TBD | TBD |
+| C | `edge_detection_engine` (top) | ✅ integrated | PASS 4/4 patterns | 128070.53 | 8.14 ns | +11.76 ns | +1.76 ns | PASS 4/4 @20 ns | 2026-12-07 / `4d9d951` |
+| C | full-chip synthesis | ✅ | — | 128070.53 | 8.14 ns | +11.76 ns | +1.76 ns | — | 2026-12-07 / `4d9d951` |
+| System | `pat1`–`pat4` RTL sim | ✅ | PASS 4/4 | — | — | — | — | — | 66584 cycles |
+| System | full-chip GLS | ✅ | PASS 4/4 | — | — | — | — | PASS @20 ns | 2026-12-07 |
 
 ### A 的註記
 
@@ -143,3 +143,4 @@ SDF annotation 應顯示 `0 Errors`。
 | 2026-12-05 | C | 補上 `window_generator` V4.5 的 20 ns server PPA、unit TB、SDF GLS 與 latency |
 | 2026-12-05 | A | 補上 A base 與 5 個 pipeline variant 的 5 ns / 3 ns re-synthesis、TB 與 v4 SDF GLS |
 | 2026-12-06 | A | 確認最終選定 v1（`rgb_to_gray.v` / `sobel.v`），pipeline 版本僅為備案 |
+| 2026-12-07 | integration | 整合 top 完成；pat1–4 RTL/GLS PASS，20 ns area 128070.53 / arrival 8.14 ns |

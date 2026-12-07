@@ -10,6 +10,7 @@
 - [`A_Timing_Variants.md`](A_Timing_Variants.md) — A：版本命名、5 ns/3 ns 變體與 latency
 - [`RTL_Naming_Convention.md`](RTL_Naming_Convention.md) — RTL 檔名、版本與檔頭註解規範
 - [`System_Synthesis_Report_2026-12-06_1612.md`](System_Synthesis_Report_2026-12-06_1612.md) — 10 ns 系統合成與 window 版本比較
+- [`Full_System_Validation_2026-12-07.md`](Full_System_Validation_2026-12-07.md) — pat1–pat4 RTL/GLS 與全系統合成結果
 - [`FINAL_WG_COMPARISON.md`](FINAL_WG_COMPARISON.md) — C：最終 DFF／Latch 的驗證、時序與送測選擇
 - [`FINAL_DFF_V4_5.md`](FINAL_DFF_V4_5.md) — C：V4.5 DFF Delay Line 與 RTL 講解
 - [`FINAL_LATCH_V7_6.md`](FINAL_LATCH_V7_6.md) — C：V7.6 Latch Phase Interleaving 與 RTL 講解
