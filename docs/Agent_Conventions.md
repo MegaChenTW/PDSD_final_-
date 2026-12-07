@@ -44,7 +44,7 @@ HTML 貼進 body、#6 被關掉重開。共同點是「PR 只求存在，不求�
 | 4 | 共用檔要 owner 審查：`.github/CODEOWNERS` | 已做，但**需要 branch protection 才強制** |
 | 5 | 關卡：`main` 要求 PR + 1 approval + CI 綠燈 + 禁止 force push | **未開啟**，步驟見 §5 |
 | 6 | 權限最小化：外部 agent 走 fork，只有 Read | 未設定，看對方是否需要 push |
-| 7 | 驗收條件寫成可執行斷言（PASS 字串、16384 個 `o_valid`） | 已寫在 `AGENTS.md`，CI 只涵蓋 unit TB |
+| 7 | 驗收條件寫成可執行斷言（PASS 字串、16384 個 `o_valid`） | 寫在 PR 模板與 `docs/Full_System_Validation_2026-12-07.md`，CI 只涵蓋 unit TB |
 
 關鍵順序：**先讓規則可被讀到，再讓違反規則會失敗，最後才談 review。**
 沒有第 1、2 層，第 5 層只是把衝突延後到 merge 按鈕。
