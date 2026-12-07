@@ -31,8 +31,9 @@ venv/
 .idea/
 *.swp
 
-# ---- Local AI/agent instructions (machine/toolchain specific) ----
-/AGENTS.md
+# ---- Local scratch ----
+# AGENTS.md is tracked on purpose: every agent (Codex, OpenCode, ...) reads it.
+/AGENTS.local.md
 
 # System synthesis sweep generated reports
 SYN/system_sweep/report/
