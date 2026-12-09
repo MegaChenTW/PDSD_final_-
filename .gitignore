@@ -33,7 +33,11 @@ venv/
 
 # ---- Local scratch ----
 # AGENTS.md is tracked on purpose: every agent (Codex, OpenCode, ...) reads it.
+# Per-machine OpenCode config: its `instructions` points at AGENTS.local.md,
+# so it is local-only and never committed.
 /AGENTS.local.md
+/opencode.json
+/opencode.jsonc
 
 # System synthesis sweep generated reports
 SYN/system_sweep/report/
