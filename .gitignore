@@ -31,6 +31,11 @@ venv/
 .idea/
 *.swp
 
+# ---- Office documents and lock files ----
+# 提案、簡報這類二進位檔不進版控；LibreOffice 的鎖檔是編輯中的暫存檔。
+*.pptx
+.~lock.*#
+
 # ---- Local scratch ----
 # AGENTS.md is tracked on purpose: every agent (Codex, OpenCode, ...) reads it.
 # Per-machine OpenCode config: its `instructions` points at AGENTS.local.md,
