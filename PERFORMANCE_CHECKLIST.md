@@ -11,6 +11,10 @@ Maintainer: all members — update **your own rows** only.
 這是**模組層級**的共享快照，不是官方繳交格式。官方 area 仍以
 `SYN/report/area.log`、GLS 仍以完整 testbench 為準。
 
+> 5 ns 約束下的全模組掃描與 full-chip 階層分解另外整理在
+> [`docs/Performance_Checklist_5ns.md`](docs/Performance_Checklist_5ns.md)；
+> 那份只談優化方向，繳交數字仍以本檔的 20 ns 結果為準。
+
 ## 填寫規則
 
 - 只修改自己負責的 row；別人的數字不要覆蓋。

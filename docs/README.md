@@ -11,6 +11,7 @@
 - [`RTL_Naming_Convention.md`](RTL_Naming_Convention.md) — RTL 檔名、版本與檔頭註解規範
 - [`Git_Workflow.md`](Git_Workflow.md) — branch 策略、commit 格式、PR、衝突處理與常用指令
 - [`Agent_Conventions.md`](Agent_Conventions.md) — PR #7 事故紀錄、agent 約束規則與 CI 檢查機制
+- [`Performance_Checklist_5ns.md`](Performance_Checklist_5ns.md) — DC 5 ns 下 14 個模組的面積／arrival 與 full chip 優化重點
 - [`System_Synthesis_Report_2026-12-06_1612.md`](System_Synthesis_Report_2026-12-06_1612.md) — 10 ns 系統合成與 window 版本比較
 - [`Full_System_Validation_2026-12-07.md`](Full_System_Validation_2026-12-07.md) — pat1–pat4 RTL/GLS 與全系統合成結果
 - [`FINAL_WG_COMPARISON.md`](FINAL_WG_COMPARISON.md) — C：最終 DFF／Latch 的驗證、時序與送測選擇
